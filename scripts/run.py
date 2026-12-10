@@ -37,7 +37,9 @@ from interp.baseline import Fixes, Interpolator  # noqa: E402
 from interp.model import load_model  # noqa: E402
 
 # Table 1 settings, from the commented-out ablation calls in sample_scripts/rock.py
-TABLE1 = dict(num_frames=17, ddim_steps=200, min_steps=60, max_steps=110, ddim_eta=.1)
+# (min/max_steps 60/110 of 200 DDIM steps, written as fractions so --quick can shrink ddim_steps)
+TABLE1 = dict(num_frames=17, ddim_steps=200, min_steps=.3, max_steps=.55, ddim_eta=.1)
+QUICK = dict(num_frames=9, n_choices=3, ddim_steps=50)  # smoke test only
 TABLE1_METHODS = {
     "naive": ("interpolate_naive", {}),
     "interp_denoise": ("interpolate_then_diffuse", {}),
@@ -58,7 +60,8 @@ def load_pair(cfg, pairs_dir):
     for fn in ("img1.png", "img2.png"):
         p = os.path.join(d, fn)
         if not os.path.exists(p):
-            sys.exit(f"missing {p}: run scripts/extract_paper_pairs.py or put your own images there")
+            print(f"[skip] {cfg['name']}: missing {p} (run scripts/extract_paper_pairs.py or add your own images)")
+            return None
         ims.append(Image.open(p).convert("RGB").resize((w, h), Image.BICUBIC))
     return ims
 
@@ -88,7 +91,9 @@ def main():
     ap.add_argument("--out", default=os.path.join(ROOT, "outputs"))
     ap.add_argument("--tag", default=None, help="output sub-folder name (default: method[+fixes])")
     ap.add_argument("--fix", default="", help="comma list of Fixes fields, or 'all'")
-    ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--quick", action="store_true", help="tiny smoke test: 9 frames, 50 steps, 20 TI iters")
+    ap.add_argument("--precision", default="fp16", choices=["fp16", "fp32"],
+                    help="fp32 = exactly like the original (needs ~12 GB VRAM); fp16 fits 6 GB")
     ap.add_argument("--no-pose", action="store_true")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--no-batch-cfg", action="store_true", help="separate cond/uncond passes like cm.py")
@@ -106,24 +111,22 @@ def main():
     cache_dir = os.path.join(args.out, "_cache")
     os.makedirs(cache_dir, exist_ok=True)
     t0 = time.time()
-    model = load_model()
+    model = load_model(dtype=torch.float16 if args.precision == "fp16" else torch.float32)
     print(f"[load] model ready in {time.time() - t0:.0f}s, "
           f"VRAM {torch.cuda.memory_allocated() / 2**30:.2f} GiB")
-    runner = Interpolator(model, fixes=fixes, batch_cfg=not args.no_batch_cfg)
+    runner = Interpolator(model, fixes=fixes, batch_cfg=not args.no_batch_cfg,
+                          autocast=args.precision == "fp16")
 
     for cfg_path in args.configs:
         cfg = yaml.safe_load(open(cfg_path, encoding="utf-8"))
-        img1, img2 = load_pair(cfg, args.pairs_dir)
+        pair = load_pair(cfg, args.pairs_dir)
+        if pair is None:
+            continue
+        img1, img2 = pair
         kw = dict(cfg["kwargs"])
         kw.update(prompt=cfg["prompt"], n_prompt=cfg["n_prompt"])
         if cfg.get("qc_prompts"):
             kw["qc_prompts"] = tuple(cfg["qc_prompts"])
-        if args.quick:
-            kw.update(num_frames=9, n_choices=3, optimize_cond=min(kw.get("optimize_cond", 0), 50),
-                      ddim_steps=50)
-        for s in args.set:
-            k, v = s.split("=", 1)
-            kw[k] = parse_value(v)
         if cfg.get("use_pose") and not args.no_pose:
             kw["controls"] = get_poses(cfg, img1, img2, cache_dir)
 
@@ -134,6 +137,11 @@ def main():
             if args.method == "table1":
                 mkw.update(TABLE1)
                 mkw.pop("controls", None)  # Table 1 compares latent schemes only
+            if args.quick:
+                mkw.update(QUICK, optimize_cond=min(mkw.get("optimize_cond", 0), 20))
+            for s in args.set:  # explicit overrides win
+                k, v = s.split("=", 1)
+                mkw[k] = parse_value(v)
             ti_iters = mkw.get("optimize_cond", 0)
             if ti_iters:
                 w, h = cfg["size"]
@@ -151,7 +159,7 @@ def main():
             print(f"=== done in {dt / 60:.1f} min, peak VRAM {torch.cuda.max_memory_allocated() / 2**30:.2f} GiB")
             with open(os.path.join(out_dir, "run.yaml"), "w") as f:
                 yaml.safe_dump(dict(config=os.path.relpath(cfg_path, ROOT), method=m, seed=args.seed,
-                                    quick=args.quick, overrides=args.set, minutes=round(dt / 60, 2)),
+                                    quick=args.quick, precision=args.precision, overrides=args.set, minutes=round(dt / 60, 2)),
                                f, sort_keys=False)
 
 

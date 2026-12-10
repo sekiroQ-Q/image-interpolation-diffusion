@@ -109,13 +109,18 @@ def _resolve_steps(v, ddim_steps):
     return int(ddim_steps * v) if v < 1 else int(v)
 
 
+_AUTOCAST = [True]
+
+
 def _autocast():
-    return torch.autocast('cuda', dtype=torch.float16)
+    """fp16 autocast, or a no-op when the model runs in fp32 (--precision fp32)."""
+    return torch.autocast('cuda', dtype=torch.float16, enabled=_AUTOCAST[0])
 
 
 # ------------------------------------------------------------- interpolator ---
 class Interpolator:
-    def __init__(self, model, fixes: Fixes = None, verbose=True, batch_cfg=True):
+    def __init__(self, model, fixes: Fixes = None, verbose=True, batch_cfg=True, autocast=True):
+        _AUTOCAST[0] = autocast
         self.model = model
         self.sampler = DDIMSampler(model)
         # cond + uncond in one forward pass (patch 10); same maths, faster
