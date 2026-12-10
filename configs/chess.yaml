@@ -1,0 +1,24 @@
+# generated from controlnet/sample_scripts/chess.py by scripts/convert_sample_scripts.py
+name: chess
+method: interpolate_qc
+size:
+- 768
+- 512
+prompt: chess pieces, coronation, highly detailed, perfect composition, 2D, painting, flat
+n_prompt: text, signature, logo, distorted, ugly, weird eyes, lowres, messy, weird face, lopsided, disfigured, bad art, poorly
+  drawn, low quality, 3D
+qc_prompts:
+- highly detailed, perfect composition, 2D
+- text, signature, logo, distorted, ugly, bad, weird, 3D
+use_pose: false
+pose_filter_largest: true
+kwargs:
+  optimize_cond: 400
+  min_steps: 0.35
+  max_steps: 0.6
+  ddim_steps: 200
+  num_frames: 17
+  guide_scale: 7.5
+  ddim_eta: 0.1
+  schedule_type: linear
+notes: []

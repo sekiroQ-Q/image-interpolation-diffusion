@@ -1,0 +1,23 @@
+# generated from controlnet/sample_scripts/armstrong.py by scripts/convert_sample_scripts.py
+name: armstrong
+method: interpolate_qc
+size:
+- 768
+- 640
+prompt: photo of a person playing the trumpet, photorealistic, high resolution, highly detailed, ultra HD, 4k
+n_prompt: lowres, messy, weird face, lopsided, disfigured, low quality
+qc_prompts:
+- portrait, face, high quality photo, high resolution, ultra HD, detailed
+- lowres, distorted, ugly, blurry, low quality
+use_pose: true
+pose_filter_largest: false
+kwargs:
+  min_steps: 0.35
+  max_steps: 0.5
+  optimize_cond: 500
+  ddim_steps: 200
+  num_frames: 17
+  guide_scale: 7.5
+  ddim_eta: 0.1
+  schedule_type: linear
+notes: []

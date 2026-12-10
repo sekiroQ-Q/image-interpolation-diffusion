@@ -1,0 +1,26 @@
+# generated from controlnet/sample_scripts/king.py by scripts/convert_sample_scripts.py
+name: king
+method: interpolate_qc
+size:
+- 768
+- 768
+prompt: king, high resolution, highly detailed, ultra HD, 4k
+n_prompt: lowres, lopsided, disfigured, low quality
+qc_prompts:
+- face, king, high quality, high resolution, ultra HD, simple, elegant
+- lowres, distorted, ugly, blurry, low quality, messy
+use_pose: false
+pose_filter_largest: true
+kwargs:
+  n_choices: 7
+  min_steps: 0.45
+  max_steps: 0.6
+  optimize_cond: 400
+  ddim_steps: 200
+  num_frames: 17
+  guide_scale: 7.5
+  ddim_eta: 0.05
+  schedule_type: linear
+  zoom_per_frame: 1.04
+  dy: 1.5
+notes: []

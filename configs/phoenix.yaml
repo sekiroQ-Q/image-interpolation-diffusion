@@ -1,0 +1,25 @@
+# generated from controlnet/sample_scripts/phoenix.py by scripts/convert_sample_scripts.py
+name: phoenix
+method: interpolate_qc
+size:
+- 768
+- 768
+prompt: Joaquin Phoenix, male actor, joker, cinematic portrait, detailed ultra HD, dramatic lighting
+n_prompt: text, signature, logo, distorted, ugly, asymmetrical, messy, complicated, weird face, lopsided, disfigured, bad
+  art, poorly drawn, low quality, 2D
+qc_prompts:
+- cinematic portrait, symmetrical face, high quality
+- text, signature, logo, distorted, ugly, poorly drawn, low quality, 2D, multiple faces
+use_pose: true
+pose_filter_largest: true
+kwargs:
+  scale_control: 3.5
+  min_steps: 0.33
+  max_steps: 0.55
+  optimize_cond: 400
+  ddim_steps: 250
+  num_frames: 65
+  guide_scale: 10
+  ddim_eta: 0.1
+  schedule_type: linear
+notes: []

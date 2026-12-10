@@ -1,0 +1,23 @@
+# generated from controlnet/sample_scripts/scar.py by scripts/convert_sample_scripts.py
+name: scar
+method: interpolate_qc
+size:
+- 768
+- 576
+prompt: scar from lion king, hamlet, skull, high resolution, highly detailed, ultra HD, 4k
+n_prompt: lowres, messy, weird face, lopsided, disfigured, bad art, poorly drawn, low quality
+qc_prompts:
+- smiling face, holding a skull, high quality, high resolution, ultra HD
+- lowres, distorted, ugly, blurry, low quality
+use_pose: false
+pose_filter_largest: true
+kwargs:
+  min_steps: 0.35
+  max_steps: 0.6
+  optimize_cond: 500
+  ddim_steps: 200
+  num_frames: 17
+  guide_scale: 7.5
+  ddim_eta: 0.1
+  schedule_type: linear
+notes: []

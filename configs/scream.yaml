@@ -1,0 +1,23 @@
+# generated from controlnet/sample_scripts/scream.py by scripts/convert_sample_scripts.py
+name: scream
+method: interpolate_qc
+size:
+- 640
+- 768
+prompt: the scream, movie poster, high resolution, highly detailed, ultra HD, 4k
+n_prompt: lowres, messy, weird face, lopsided, disfigured, bad art, poorly drawn, low quality
+qc_prompts:
+- high quality, high resolution, ultra HD, detailed
+- lowres, distorted, ugly, blurry, low quality
+use_pose: false
+pose_filter_largest: true
+kwargs:
+  min_steps: 0.4
+  max_steps: 0.6
+  optimize_cond: 500
+  ddim_steps: 200
+  num_frames: 17
+  guide_scale: 7.5
+  ddim_eta: 0.1
+  schedule_type: linear
+notes: []

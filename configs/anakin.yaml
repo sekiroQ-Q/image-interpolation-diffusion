@@ -1,0 +1,21 @@
+# generated from controlnet/sample_scripts/anakin.py by scripts/convert_sample_scripts.py
+name: anakin
+method: interpolate_qc
+size:
+- 768
+- 768
+prompt: portrait of anakin, darth vader, ultra hd, high quality, 8k wallpaper, cinematic, artstation, star wars, highly detailed
+n_prompt: text, signature, logo, distorted, ugly, weird eyes, lowres, messy, weird face, lopsided, disfigured, bad art, poorly
+  drawn, low quality, drawing, blurry, faded
+qc_prompts:
+- portrait, centered, hyperrealistic, unreal engine, cinematic
+- text, signature, logo, distorted, ugly, bad anatomy, weird face, weird eyes, asymmetrical face, bad anatomy, low quality
+use_pose: false
+pose_filter_largest: true
+kwargs:
+  optimize_cond: 100
+  ddim_steps: 200
+  num_frames: 17
+  guide_scale: 10
+  schedule_type: linear
+notes: []

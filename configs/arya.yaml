@@ -1,0 +1,22 @@
+# generated from controlnet/sample_scripts/arya.py by scripts/convert_sample_scripts.py
+name: arya
+method: interpolate_qc
+size:
+- 768
+- 768
+prompt: arya stark, young fencer, wide face, swordswoman, dramatic portrait
+n_prompt: text, signature, logo, watermark, lowres, low quality, blurry
+qc_prompts:
+- portrait of arya stark, confident, young, dramatic
+- text, signature, logo, watermark, blurry, low quality
+use_pose: true
+pose_filter_largest: true
+kwargs:
+  optimize_cond: 400
+  min_steps: 0.3
+  ddim_steps: 200
+  num_frames: 65
+  guide_scale: 7.5
+  ddim_eta: 0.1
+  schedule_type: linear
+notes: []

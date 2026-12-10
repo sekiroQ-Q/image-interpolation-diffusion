@@ -1,0 +1,23 @@
+# generated from controlnet/sample_scripts/gpt.py by scripts/convert_sample_scripts.py
+name: gpt
+method: interpolate_qc
+size:
+- 768
+- 768
+prompt: simple elegant logo, vector graphics, 2D, symmetrical, centered, high quality
+n_prompt: text, textured, lowres, 3D, complicated, lopsided, ugly, low quality
+qc_prompts:
+- simple elegant logo, vector graphics, 2D, symmetrical
+- text, textured, overlay, blurry, 3D, complicated, lopsided, ugly, low quality
+use_pose: false
+pose_filter_largest: true
+kwargs:
+  min_steps: 0.3
+  max_steps: 0.8
+  optimize_cond: 200
+  ddim_steps: 200
+  num_frames: 65
+  guide_scale: 7.5
+  ddim_eta: 0.3
+  schedule_type: linear
+notes: []

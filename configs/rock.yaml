@@ -1,0 +1,21 @@
+# generated from controlnet/sample_scripts/rock.py by scripts/convert_sample_scripts.py
+name: rock
+method: interpolate_qc
+size:
+- 768
+- 768
+prompt: portrait of Dwayne Johnson, the rock, mountain, highly detailed, symmetrical, photograph, ultra HD
+n_prompt: text, signature, logo, textured, lowres, messy, weird face, lopsided, disfigured, low quality
+qc_prompts:
+- centered, symmetrical, photorealistic, 3D
+- text, signature, logo, distorted, ugly, cartoon, 2D, multiple faces
+use_pose: false
+pose_filter_largest: true
+kwargs:
+  optimize_cond: 500
+  ddim_steps: 200
+  num_frames: 65
+  guide_scale: 7.5
+  ddim_eta: 0.1
+  schedule_type: linear
+notes: []

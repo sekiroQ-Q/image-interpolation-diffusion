@@ -1,0 +1,17 @@
+# torch / torchvision with CUDA are expected to be installed already
+# (tested: torch 2.12.1+cu132, Python 3.12). Install the rest with:
+#   python -m venv --system-site-packages .venv && .venv/Scripts/python -m pip install -r requirements.txt
+omegaconf
+open_clip_torch>=3
+ftfy
+regex
+einops
+safetensors
+opencv-python
+scipy
+matplotlib
+pyyaml
+tqdm
+pypdf
+pytorch-fid
+lpips

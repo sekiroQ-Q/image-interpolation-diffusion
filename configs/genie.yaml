@@ -1,0 +1,22 @@
+# generated from controlnet/sample_scripts/genie.py by scripts/convert_sample_scripts.py
+name: genie
+method: interpolate_qc
+size:
+- 768
+- 640
+prompt: genie Aladdin disney cartoon
+n_prompt: text, signature, logo, textured, lowres, messy, weird face, lopsided, disfigured, bad art, poorly drawn, low quality
+qc_prompts:
+- high quality, male
+- text, signature, logo, distorted, ugly, female, blurry
+use_pose: false
+pose_filter_largest: false
+kwargs:
+  min_steps: 0.25
+  max_steps: 0.55
+  optimize_cond: 500
+  ddim_steps: 200
+  num_frames: 17
+  guide_scale: 7.5
+  schedule_type: linear
+notes: []

@@ -1,0 +1,27 @@
+# generated from controlnet/sample_scripts/rick_morty.py by scripts/convert_sample_scripts.py
+name: rick_morty
+method: interpolate_qc
+size:
+- 768
+- 640
+prompt: rick and morty, high quality, large eyes, expressive faces, 8k wallpaper, artstation, highly detailed
+n_prompt: text, signature, logo, distorted, cursed, scary, ugly, weird eyes, lowres, messy, weird face, lopsided, disfigured,
+  bad art, poorly drawn, low quality, drawing, blurry, faded
+qc_prompts:
+- rick and morty, faces, eyes, high quality, masterful cartoon, highly detailed, masterpiece, trending on artstation
+- text, signature, logo, distorted, cursed, blurry, asymmetrical face, weird hands, messy, lopsided, disfigured, bad art,
+  poorly drawn, low quality
+use_pose: true
+pose_filter_largest: false
+kwargs:
+  scale_control: false
+  optimize_cond: 300
+  min_steps: 0.3
+  max_steps: 0.55
+  ddim_steps: 200
+  num_frames: 17
+  guide_scale: 10
+  ddim_eta: 0.1
+  schedule_type: linear
+notes:
+- original call passes no prompt (relied on a cached embedding file); the script-level prompt is used here

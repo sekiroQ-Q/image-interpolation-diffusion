@@ -1,0 +1,21 @@
+# generated from controlnet/sample_scripts/wc.py by scripts/convert_sample_scripts.py
+name: wc
+method: interpolate_qc
+size:
+- 768
+- 768
+prompt: man and woman
+n_prompt: text, signature, distorted, lowres, messy, lopsided, disfigured, low quality
+qc_prompts:
+- two people, symmetrical
+- text, signature, distorted, ugly
+use_pose: false
+pose_filter_largest: false
+kwargs:
+  optimize_cond: 500
+  ddim_steps: 200
+  num_frames: 65
+  guide_scale: 7.5
+  ddim_eta: 0.1
+  schedule_type: linear
+notes: []

@@ -1,0 +1,24 @@
+# generated from controlnet/sample_scripts/gandalf.py by scripts/convert_sample_scripts.py
+name: gandalf
+method: interpolate_qc
+size:
+- 768
+- 448
+prompt: portrait of gandalf, portrait of santa claus, high resolution, highly detailed, ultra HD, 4k
+n_prompt: lowres, lopsided, disfigured, low quality
+qc_prompts:
+- gandalf, santa, shape, high resolution, ultra HD, photo, portrait
+- lowres, distorted, blurry, low quality, drawing
+use_pose: false
+pose_filter_largest: true
+kwargs:
+  n_choices: 5
+  min_steps: 0.3
+  max_steps: 0.5
+  optimize_cond: 300
+  ddim_steps: 200
+  num_frames: 17
+  guide_scale: 7.5
+  ddim_eta: 0
+  schedule_type: linear
+notes: []

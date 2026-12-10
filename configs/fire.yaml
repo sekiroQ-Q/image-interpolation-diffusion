@@ -1,0 +1,24 @@
+# generated from controlnet/sample_scripts/fire.py by scripts/convert_sample_scripts.py
+name: fire
+method: interpolate_qc
+size:
+- 768
+- 640
+prompt: fire in the background, hell, inferno, dog, elmo, cartoon, table, portrait of sds, symmetrical
+n_prompt: firefighters, firetruck, people, text, signature, logo, textured, lowres, messy, weird face, lopsided, disfigured,
+  bad art, poorly drawn, low quality
+qc_prompts:
+- fire, cartoon, centered, symmetrical
+- firefighters, firetruck, text, signature, logo, distorted, ugly, multiple faces, many eyes
+use_pose: false
+pose_filter_largest: true
+kwargs:
+  min_steps: 0.3
+  max_steps: 0.5
+  optimize_cond: 500
+  ddim_steps: 200
+  num_frames: 65
+  guide_scale: 7.5
+  ddim_eta: 0.1
+  schedule_type: linear
+notes: []

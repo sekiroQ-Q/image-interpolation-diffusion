@@ -1,0 +1,26 @@
+# generated from controlnet/sample_scripts/pika.py by scripts/convert_sample_scripts.py
+name: pika
+method: interpolate_qc
+size:
+- 768
+- 768
+prompt: cute cartoon pikachu, high quality, symmetrical face, pokemon, 8k wallpaper, artstation, highly detailed, head facing
+  sds
+n_prompt: text, signature, logo, distorted, ugly, weird eyes, lowres, messy, weird face, lopsided, disfigured, bad art, poorly
+  drawn, low quality
+qc_prompts:
+- portrait of a pikachu, cartoon, centered, symmetrical face
+- blurry, motion, distorted, ugly, bad anatomy, weird face, multiple, low quality
+use_pose: false
+pose_filter_largest: true
+kwargs:
+  optimize_cond: 300
+  min_steps: 0.3
+  max_steps: 0.65
+  ddim_steps: 200
+  num_frames: 65
+  guide_scale: 10
+  ddim_eta: 0.1
+  schedule_type: linear
+notes:
+- original call passes no prompt (relied on a cached embedding file); the script-level prompt is used here

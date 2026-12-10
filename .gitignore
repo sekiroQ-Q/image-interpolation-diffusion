@@ -1,0 +1,17 @@
+# environment
+.venv/
+__pycache__/
+*.pyc
+
+# large / third-party artefacts (re-created by scripts/)
+checkpoints/
+*.pdf
+*.ckpt
+*.safetensors
+*.pth
+*.pt
+
+# input pairs are cut from the paper's figures (copyrighted stills): regenerate with
+# scripts/extract_paper_pairs.py; generated frames are derived from them
+data/pairs/
+outputs/

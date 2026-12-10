@@ -1,0 +1,20 @@
+# generated from controlnet/sample_scripts/alien.py by scripts/convert_sample_scripts.py
+name: alien
+method: interpolate_qc
+size:
+- 768
+- 640
+prompt: space needle, nighttime, UFO, photograph, ultra HD
+n_prompt: text, signature, logo, watermark, lowres, complicated, low quality
+qc_prompts:
+- nighttime, photograph
+- text, signature, logo, watermark, complicated, low quality
+use_pose: false
+pose_filter_largest: true
+kwargs:
+  optimize_cond: 500
+  ddim_steps: 200
+  num_frames: 17
+  guide_scale: 7.5
+  schedule_type: linear
+notes: []

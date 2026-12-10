@@ -1,0 +1,24 @@
+# generated from controlnet/sample_scripts/burger.py by scripts/convert_sample_scripts.py
+name: burger
+method: interpolate_qc
+size:
+- 768
+- 576
+prompt: advertisement, burger, medicine, photorealistic, high resolution, highly detailed, ultra HD, 4k
+n_prompt: lowres, messy, lopsided, disfigured, poorly drawn, low quality
+qc_prompts:
+- TV advertisement, high quality, high resolution, ultra HD, clean
+- lowres, distorted, ugly, blurry, low quality, messy
+use_pose: false
+pose_filter_largest: true
+kwargs:
+  n_choices: 4
+  min_steps: 0.35
+  max_steps: 0.6
+  optimize_cond: 400
+  ddim_steps: 200
+  num_frames: 65
+  guide_scale: 7.5
+  ddim_eta: 0.1
+  schedule_type: linear
+notes: []
