@@ -23,17 +23,29 @@ import sys
 import numpy as np
 import torch
 from PIL import Image
-from pytorch_fid.fid_score import calculate_frechet_distance
+from scipy import linalg
 from pytorch_fid.inception import InceptionV3
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def frechet_distance(mu1, sigma1, mu2, sigma2, eps=1e-6):
+    """Standard FID formula (as pytorch-fid; reimplemented because pytorch-fid passes
+    a `disp` argument that SciPy >= 1.16 no longer accepts)."""
+    diff = mu1 - mu2
+    covmean = linalg.sqrtm(sigma1.dot(sigma2))
+    if not np.isfinite(covmean).all():
+        offset = np.eye(sigma1.shape[0]) * eps
+        covmean = linalg.sqrtm((sigma1 + offset).dot(sigma2 + offset))
+    covmean = covmean.real
+    return float(diff.dot(diff) + np.trace(sigma1) + np.trace(sigma2) - 2 * np.trace(covmean))
 
 
 @torch.no_grad()
 def features(model, paths, bs=16):
     out = []
     for i in range(0, len(paths), bs):
-        x = [torch.from_numpy(np.asarray(Image.open(p).convert("RGB").resize((299, 299), Image.BICUBIC)))
+        x = [torch.from_numpy(np.array(Image.open(p).convert("RGB").resize((299, 299), Image.BICUBIC)))
              for p in paths[i:i + bs]]
         x = torch.stack(x).permute(0, 3, 1, 2).float().div(255).cuda()
         out.append(model(x)[0].squeeze(-1).squeeze(-1).cpu().double().numpy())
@@ -82,7 +94,7 @@ def main():
             f = features(model, fr)
             ppls.append(np.linalg.norm(f[1:] - f[:-1], axis=1).sum())
         f_out = features(model, sampled)
-        fid = calculate_frechet_distance(mu_in, sig_in, f_out.mean(0), np.cov(f_out, rowvar=False))
+        fid = frechet_distance(mu_in, sig_in, f_out.mean(0), np.cov(f_out, rowvar=False))
         rows.append((m, fid, np.mean(ppls), np.std(ppls), sorted(nfr)))
 
     print(f"\n{'scheme':<16}{'FID':>8}{'PPL':>16}   frames")

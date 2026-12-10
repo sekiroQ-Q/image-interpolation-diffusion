@@ -120,6 +120,26 @@ Other differences, not switchable:
 * Pose: people are matched by list index, and a keypoint missing from either
   image is dropped from every intermediate frame.
 
+## Status
+
+Smoke-tested on an RTX 4050 laptop GPU (6 GB) with `--quick` (9 frames, 50
+DDIM steps, 20 textual-inversion iterations):
+
+| run | result |
+|-----|--------|
+| `configs/pika.yaml --quick` | OK. Plausible Pichu→Pikachu sequence. 5.3 GiB peak VRAM |
+| `configs/rock.yaml --method table1 --quick` | all 5 schemes OK. The qualitative ordering matches Fig. 5: interpolate-only and DID without shared noise look like cross-fades, while "ours" morphs the man into the mountain |
+| `configs/arya.yaml --quick` | pose path OK (OpenPose finds one person in each image, interpolated skeleton goes through ControlNet) |
+| `configs/pika.yaml --quick --fix all` | all fixes OK |
+| `scripts/evaluate.py` | OK (FID/PPL) |
+
+Full-scale runs are meant for a larger GPU: `bash scripts/setup_remote.sh && bash scripts/run_full.sh`.
+Use `--precision fp32` there (the default in `run_full.sh`) to match the original numerically.
+
+Observed so far: **"Interpolate only"** (slerp of clean VAE latents, then decode)
+gives a clean cross-fade here. The paper's Fig. 5 shows noise in that row, and
+Table 1 gives it FID 436, so expect our number for that row to differ.
+
 ## Data caveat
 
 The original input images were never released. `extract_paper_pairs.py` cuts
