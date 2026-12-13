@@ -69,7 +69,15 @@ def main():
                         if not d.startswith("_") and os.path.isdir(os.path.join(args.outputs, d)))
     if args.pairs:
         pair_names = [p for p in pair_names if p in args.pairs]
-    # only pairs that have every requested method, so all rows use the same pairs
+    # drop methods that have not been run at all yet (e.g. ours+fixed before its stage)
+    present = [m for m in args.methods
+               if any(len(frames_of(os.path.join(args.outputs, p, m))) >= 3 for p in pair_names)]
+    for m in sorted(set(args.methods) - set(present)):
+        print(f"[skip] no outputs yet for method {m!r}")
+    args.methods = present
+    if not args.methods:
+        sys.exit("none of the requested methods has outputs")
+    # only pairs that have every remaining method, so all rows use the same pairs
     pair_names = [p for p in pair_names
                   if all(len(frames_of(os.path.join(args.outputs, p, m))) >= 3 for m in args.methods)]
     if not pair_names:
