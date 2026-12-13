@@ -140,6 +140,32 @@ Observed so far: **"Interpolate only"** (slerp of clean VAE latents, then decode
 gives a clean cross-fade here. The paper's Fig. 5 shows noise in that row, and
 Table 1 gives it FID 436, so expect our number for that row to differ.
 
+## Results: Table 1 reproduction (2026-12-13, RTX 5070 Ti, fp16)
+
+Settings: 19 pairs recovered from the paper figures, 17 frames, 200 DDIM steps,
+noise levels 60–110 (of 200), eta 0.1. Textual-inversion iterations come from each pair's script.
+"Ours" uses CLIP ranking. FID compares the inputs with 2 random frames per sequence;
+PPL is the summed Inception distance between neighbouring frames.
+
+| scheme | FID (ours) | FID (paper) | PPL (ours) | PPL (paper) |
+|---|---|---|---|---|
+| interpolate only | 134 | 436 | 81 ± 14 | 56 ± 8 |
+| interpolate-denoise | 190 | 179 | 164 ± 27 | 172 ± 32 |
+| denoise-interpolate-denoise (DID) | 191 | 169 | 129 ± 19 | 144 ± 26 |
+| DID w/o shared noise | 162 | 199 | 118 ± 21 | 133 ± 22 |
+| **add noise-interpolate-denoise (ours)** | **196** | **214** | **176 ± 27** | **193 ± 27** |
+
+* **PPL reproduces.** The ranking is the same as the paper's (ours > interp-denoise > DID > DID w/o
+  shared > interpolate only). The four diffusion schemes come out 5–12% lower than in the paper,
+  which fits the blurrier, upscaled inputs.
+* **FID partly reproduces.** Ours is the worst of the diffusion schemes, as in the paper, which
+  supports its point that FID penalises creative interpolations. The order of the other three
+  differs, but with only 38 samples in 2048 dimensions FID is very noisy.
+* **"Interpolate only" does not reproduce** (134 vs 436). Slerp of clean VAE latents decodes to
+  a clean cross-fade here, while the paper reports near-noise for this row (Fig. 5 row 1).
+* Visually (Fig. 5 pair), ours morphs the man into the mountain; DID w/o shared noise and
+  interpolate-only are cross-fades. This matches the paper.
+
 ## Data caveat
 
 The original input images were never released. `extract_paper_pairs.py` cuts
