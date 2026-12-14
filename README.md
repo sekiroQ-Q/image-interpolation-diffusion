@@ -154,6 +154,7 @@ PPL is the summed Inception distance between neighbouring frames.
 | denoise-interpolate-denoise (DID) | 191 | 169 | 129 ± 19 | 144 ± 26 |
 | DID w/o shared noise | 162 | 199 | 118 ± 21 | 133 ± 22 |
 | **add noise-interpolate-denoise (ours)** | **196** | **214** | **176 ± 27** | **193 ± 27** |
+| ours with the 5 code/paper fixes (`--fix all`) | 209 | — | 171 ± 29 | — |
 
 * **PPL reproduces.** The ranking is the same as the paper's (ours > interp-denoise > DID > DID w/o
   shared > interpolate only). The four diffusion schemes come out 5–12% lower than in the paper,
@@ -165,6 +166,13 @@ PPL is the summed Inception distance between neighbouring frames.
   a clean cross-fade here, while the paper reports near-noise for this row (Fig. 5 row 1).
 * Visually (Fig. 5 pair), ours morphs the man into the mountain; DID w/o shared noise and
   interpolate-only are cross-fades. This matches the paper.
+* **Fixing the code/paper discrepancies helps visibly** (`ours+fixed`, same settings and seed;
+  mainly full-gradient textual inversion on the plain loss at native resolution, plus the DDIM
+  start-step fix). Mid-sequence frames lose most of the double-exposure ghosting (Pichu→Pikachu
+  becomes one coherent body), and identity holds longer (the man→mountain middle frames keep
+  the face, sculpted into the rock). PPL barely changes (171 vs 176). FID goes up (209 vs 196);
+  FID penalises frames that leave the input distribution, which is the paper's own criticism of
+  the metric. So the fixed variant is the stronger baseline to build improvements on.
 
 ## Data caveat
 
