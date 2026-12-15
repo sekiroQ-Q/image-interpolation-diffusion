@@ -174,6 +174,30 @@ PPL is the summed Inception distance between neighbouring frames.
   FID penalises frames that leave the input distribution, which is the paper's own criticism of
   the metric. So the fixed variant is the stronger baseline to build improvements on.
 
+## Results: author's per-pair settings (2026-12-15, RTX 5070 Ti, fp16)
+
+Each of the 19 pairs was run with the exact `interpolate_qc` call from its sample script
+(17 or 65 frames, per-pair noise range, CLIP candidates, eta, guidance, pose for 5 pairs),
+faithful mode. Total 5.4 GPU-hours.
+
+* FID 212 (paper's "ours": 214). PPL isn't comparable here (391 ± 227), because 10 pairs
+  have 65 frames and PPL sums over adjacent frames.
+* Visually these runs come closest to the paper's figures. Doc/Marty → Rick/Morty and
+  Joker → Commodus follow nearly the same path as the paper's tiles: the same cartoonisation
+  order, and the same sparkle/bokeh texture mid-sequence. Others take a different but
+  plausible route, e.g. No-Face → Hollow Knight goes through masked, skull-like figures
+  instead of the paper's woman in a gown. That is expected, since the path depends on the
+  random seed and the CLIP picks.
+
+## Reproduction summary
+
+The baseline reproduces. The method's qualitative behaviour (semantic morphs instead of
+cross-fades), the PPL ranking of Table 1 and the paper's FID for its own method (212–214)
+all match. The exception is the "interpolate only" row, which here is a clean cross-fade
+rather than noise. Five discrepancies between the released code and the paper are documented
+above, and fixing them (`--fix all`) gives visibly cleaner sequences, so that variant is
+the baseline for further improvements.
+
 ## Data caveat
 
 The original input images were never released. `extract_paper_pairs.py` cuts
