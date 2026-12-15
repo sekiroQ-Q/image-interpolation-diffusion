@@ -62,6 +62,8 @@ def main():
     ap.add_argument("--methods", nargs="+", default=["naive", "interp_denoise", "did", "did_noshare", "ours"])
     ap.add_argument("--pairs", nargs="*", default=None, help="restrict to these pair names")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--csv-dir", default=None,
+                    help="also write summary.csv and per_pair_ppl.csv into this folder")
     args = ap.parse_args()
 
     model = InceptionV3([InceptionV3.BLOCK_INDEX_BY_DIM[2048]]).cuda().eval()
@@ -91,7 +93,7 @@ def main():
     f_in = features(model, inputs)
     mu_in, sig_in = f_in.mean(0), np.cov(f_in, rowvar=False)
 
-    rows = []
+    rows, per_pair = [], {}
     for m in args.methods:
         rng = random.Random(args.seed)
         sampled, ppls, nfr = [], [], set()
@@ -101,6 +103,7 @@ def main():
             sampled += rng.sample(fr[1:-1], 2)
             f = features(model, fr)
             ppls.append(np.linalg.norm(f[1:] - f[:-1], axis=1).sum())
+            per_pair[(p, m)] = (len(fr), ppls[-1])
         f_out = features(model, sampled)
         fid = frechet_distance(mu_in, sig_in, f_out.mean(0), np.cov(f_out, rowvar=False))
         rows.append((m, fid, np.mean(ppls), np.std(ppls), sorted(nfr)))
@@ -108,6 +111,21 @@ def main():
     print(f"\n{'scheme':<16}{'FID':>8}{'PPL':>16}   frames")
     for m, fid, pm, ps, nfr in rows:
         print(f"{m:<16}{fid:8.0f}{pm:10.0f} ± {ps:<4.0f}   {nfr}")
+    if args.csv_dir:
+        import csv
+        os.makedirs(args.csv_dir, exist_ok=True)
+        with open(os.path.join(args.csv_dir, "summary.csv"), "w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["method", "fid", "ppl_mean", "ppl_std", "frames", "n_pairs"])
+            for m, fid, pm, ps, nfr in rows:
+                w.writerow([m, f"{fid:.1f}", f"{pm:.1f}", f"{ps:.1f}", "/".join(map(str, nfr)), len(pair_names)])
+        with open(os.path.join(args.csv_dir, "per_pair_ppl.csv"), "w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["pair"] + [f"{m}_ppl" for m in args.methods] + [f"{m}_frames" for m in args.methods])
+            for p in pair_names:
+                w.writerow([p] + [f"{per_pair[(p, m)][1]:.1f}" for m in args.methods]
+                           + [per_pair[(p, m)][0] for m in args.methods])
+        print("wrote", os.path.join(args.csv_dir, "summary.csv"), "and per_pair_ppl.csv")
     print("\npaper (Table 1, 26 pairs): naive 436 / 56±8, interp-denoise 179 / 172±32, "
           "DID 169 / 144±26, DID w/o shared 199 / 133±22, ours 214 / 193±27")
 
