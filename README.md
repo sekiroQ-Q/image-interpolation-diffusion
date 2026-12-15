@@ -140,6 +140,9 @@ Observed so far: **"Interpolate only"** (slerp of clean VAE latents, then decode
 gives a clean cross-fade here. The paper's Fig. 5 shows noise in that row, and
 Table 1 gives it FID 436, so expect our number for that row to differ.
 
+**All result tables** (summary, per-pair PPL, per-pair run times, raw evaluation output and run logs) are in
+[`results/`](results/README.md).
+
 ## Results: Table 1 reproduction (2026-12-13, RTX 5070 Ti, fp16)
 
 Settings: 19 pairs recovered from the paper figures, 17 frames, 200 DDIM steps,

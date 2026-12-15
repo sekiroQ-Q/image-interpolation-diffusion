@@ -1,0 +1,626 @@
+No pretrained weights loaded for model 'ViT-H-14'. Model initialized randomly.
+No module 'xformers'. Proceeding without it.
+ControlLDM: Running in eps-prediction mode
+DiffusionWrapper has 865.91 M params.
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+[load] base: 1240 tensors (2 unused), control: 340 tensors (0 unused)
+[load] model ready in 2s, VRAM 3.13 GiB
+
+=== rock / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/rock/naive
+=== done in 0.1 min, peak VRAM 5.14 GiB
+
+=== rock / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/rock/interp_denoise
+[TI] optimising embeddings for 500 iterations (faithful)
+  [TI] iter    0/500  loss 0.1098 0.0916  (1s)
+  [TI] iter   50/500  loss 0.1583 0.2010  (15s)
+  [TI] iter  100/500  loss 0.1745 0.2327  (29s)
+  [TI] iter  150/500  loss 0.0676 0.0751  (43s)
+  [TI] iter  200/500  loss 0.1283 0.1497  (58s)
+  [TI] iter  250/500  loss 0.1588 0.2033  (72s)
+  [TI] iter  300/500  loss 0.0945 0.1403  (86s)
+  [TI] iter  350/500  loss 0.1440 0.2251  (101s)
+  [TI] iter  400/500  loss 0.0724 0.0701  (115s)
+  [TI] iter  450/500  loss 0.1768 0.2407  (130s)
+  [TI] iter  499/500  loss 0.1623 0.2132  (144s)
+=== done in 4.0 min, peak VRAM 5.14 GiB
+
+=== rock / did (interpolate) -> ~/image-interpolation-diffusion/outputs/rock/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/rock_768x768_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.14 GiB
+
+=== rock / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/rock/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/rock_768x768_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.14 GiB
+
+=== rock / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/rock/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/rock_768x768_ti500_s200_g7.5_faithful_seed0.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+~/image-interpolation-diffusion/.venv/lib/python3.14/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [69s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [172s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [317s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [510s]
+=== done in 8.6 min, peak VRAM 5.33 GiB
+
+=== noface / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/noface/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== noface / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/noface/interp_denoise
+[TI] optimising embeddings for 200 iterations (faithful)
+  [TI] iter    0/200  loss 0.1023 0.0997  (0s)
+  [TI] iter   50/200  loss 0.1975 0.1542  (15s)
+  [TI] iter  100/200  loss 0.2346 0.1739  (29s)
+  [TI] iter  150/200  loss 0.0702 0.0586  (43s)
+  [TI] iter  199/200  loss 0.0870 0.0729  (57s)
+=== done in 2.0 min, peak VRAM 5.33 GiB
+
+=== noface / did (interpolate) -> ~/image-interpolation-diffusion/outputs/noface/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/noface_768x512_ti200_s200_g7.5_faithful_seed0.pt
+=== done in 1.0 min, peak VRAM 5.33 GiB
+
+=== noface / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/noface/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/noface_768x512_ti200_s200_g7.5_faithful_seed0.pt
+=== done in 1.0 min, peak VRAM 5.33 GiB
+
+=== noface / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/noface/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/noface_768x512_ti200_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [45s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [111s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [206s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [331s]
+=== done in 5.6 min, peak VRAM 5.33 GiB
+
+=== scar / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/scar/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== scar / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/scar/interp_denoise
+[TI] optimising embeddings for 500 iterations (faithful)
+  [TI] iter    0/500  loss 0.1291 0.1077  (0s)
+  [TI] iter   50/500  loss 0.1764 0.1697  (15s)
+  [TI] iter  100/500  loss 0.1904 0.1877  (29s)
+  [TI] iter  150/500  loss 0.0681 0.0831  (44s)
+  [TI] iter  200/500  loss 0.1785 0.1406  (58s)
+  [TI] iter  250/500  loss 0.2229 0.1762  (72s)
+  [TI] iter  300/500  loss 0.1585 0.1329  (87s)
+  [TI] iter  350/500  loss 0.1671 0.1769  (101s)
+  [TI] iter  400/500  loss 0.0857 0.1152  (115s)
+  [TI] iter  450/500  loss 0.1753 0.1633  (130s)
+  [TI] iter  499/500  loss 0.1630 0.1781  (144s)
+=== done in 3.6 min, peak VRAM 5.33 GiB
+
+=== scar / did (interpolate) -> ~/image-interpolation-diffusion/outputs/scar/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/scar_768x576_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.1 min, peak VRAM 5.33 GiB
+
+=== scar / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/scar/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/scar_768x576_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.1 min, peak VRAM 5.33 GiB
+
+=== scar / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/scar/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/scar_768x576_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [50s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [124s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [228s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [367s]
+=== done in 6.2 min, peak VRAM 5.33 GiB
+cuda
+[pose] 2 / 0 people detected
+
+=== rick_morty / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/rick_morty/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== rick_morty / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/rick_morty/interp_denoise
+[TI] optimising embeddings for 300 iterations (faithful)
+  [TI] iter    0/300  loss 0.1296 0.3195  (0s)
+  [TI] iter   50/300  loss 0.2693 0.3962  (15s)
+  [TI] iter  100/300  loss 0.2719 0.2926  (29s)
+  [TI] iter  150/300  loss 0.0896 0.2995  (43s)
+  [TI] iter  200/300  loss 0.1569 0.5481  (58s)
+  [TI] iter  250/300  loss 0.3237 0.2897  (72s)
+  [TI] iter  299/300  loss 0.1108 0.4364  (86s)
+=== done in 2.8 min, peak VRAM 5.33 GiB
+
+=== rick_morty / did (interpolate) -> ~/image-interpolation-diffusion/outputs/rick_morty/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/rick_morty_768x640_ti300_s200_g10_faithful_seed0.pt
+=== done in 1.2 min, peak VRAM 5.33 GiB
+
+=== rick_morty / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/rick_morty/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/rick_morty_768x640_ti300_s200_g10_faithful_seed0.pt
+=== done in 1.2 min, peak VRAM 5.33 GiB
+
+=== rick_morty / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/rick_morty/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/rick_morty_768x640_ti300_s200_g10_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [57s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [143s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [264s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [424s]
+=== done in 7.1 min, peak VRAM 5.33 GiB
+
+=== wc / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/wc/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== wc / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/wc/interp_denoise
+[TI] optimising embeddings for 500 iterations (faithful)
+  [TI] iter    0/500  loss 0.0161 0.1038  (0s)
+  [TI] iter   50/500  loss 0.0369 0.1933  (15s)
+  [TI] iter  100/500  loss 0.0283 0.2214  (29s)
+  [TI] iter  150/500  loss 0.0176 0.0769  (43s)
+  [TI] iter  200/500  loss 0.0231 0.1437  (58s)
+  [TI] iter  250/500  loss 0.0366 0.1975  (72s)
+  [TI] iter  300/500  loss 0.0248 0.1307  (87s)
+  [TI] iter  350/500  loss 0.0253 0.1877  (101s)
+  [TI] iter  400/500  loss 0.0129 0.0786  (115s)
+  [TI] iter  450/500  loss 0.0289 0.2068  (130s)
+  [TI] iter  499/500  loss 0.0335 0.2152  (144s)
+=== done in 4.0 min, peak VRAM 5.33 GiB
+
+=== wc / did (interpolate) -> ~/image-interpolation-diffusion/outputs/wc/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/wc_768x768_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== wc / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/wc/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/wc_768x768_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== wc / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/wc/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/wc_768x768_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [69s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [172s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [317s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [510s]
+=== done in 8.5 min, peak VRAM 5.33 GiB
+
+=== pika / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/pika/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== pika / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/pika/interp_denoise
+[TI] optimising embeddings for 300 iterations (faithful)
+  [TI] iter    0/300  loss 0.1846 0.2031  (0s)
+  [TI] iter   50/300  loss 0.1705 0.1301  (15s)
+  [TI] iter  100/300  loss 0.0798 0.1122  (29s)
+  [TI] iter  150/300  loss 0.1412 0.1346  (43s)
+  [TI] iter  200/300  loss 0.1489 0.1814  (58s)
+  [TI] iter  250/300  loss 0.0973 0.0926  (72s)
+  [TI] iter  299/300  loss 0.1331 0.1105  (86s)
+=== done in 3.0 min, peak VRAM 5.33 GiB
+
+=== pika / did (interpolate) -> ~/image-interpolation-diffusion/outputs/pika/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/pika_768x768_ti300_s200_g10_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== pika / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/pika/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/pika_768x768_ti300_s200_g10_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== pika / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/pika/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/pika_768x768_ti300_s200_g10_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [69s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [172s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [317s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [509s]
+=== done in 8.5 min, peak VRAM 5.33 GiB
+cuda
+[pose] 1 / 1 people detected
+
+=== arya / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/arya/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== arya / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/arya/interp_denoise
+[TI] optimising embeddings for 400 iterations (faithful)
+  [TI] iter    0/400  loss 0.1429 0.1419  (0s)
+  [TI] iter   50/400  loss 0.1930 0.1663  (15s)
+  [TI] iter  100/400  loss 0.2174 0.1738  (29s)
+  [TI] iter  150/400  loss 0.0773 0.0723  (44s)
+  [TI] iter  200/400  loss 0.1274 0.1491  (58s)
+  [TI] iter  250/400  loss 0.2036 0.1652  (72s)
+  [TI] iter  300/400  loss 0.1653 0.1220  (87s)
+  [TI] iter  350/400  loss 0.2181 0.1686  (101s)
+  [TI] iter  399/400  loss 0.1105 0.1134  (115s)
+=== done in 3.6 min, peak VRAM 5.33 GiB
+
+=== arya / did (interpolate) -> ~/image-interpolation-diffusion/outputs/arya/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/arya_768x768_ti400_s200_g7.5_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== arya / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/arya/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/arya_768x768_ti400_s200_g7.5_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== arya / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/arya/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/arya_768x768_ti400_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [69s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [172s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [317s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [510s]
+=== done in 8.6 min, peak VRAM 5.33 GiB
+
+=== bird / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/bird/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== bird / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/bird/interp_denoise
+[TI] optimising embeddings for 500 iterations (faithful)
+  [TI] iter    0/500  loss 0.0588 0.0135  (0s)
+  [TI] iter   50/500  loss 0.0616 0.0163  (15s)
+  [TI] iter  100/500  loss 0.0542 0.0262  (29s)
+  [TI] iter  150/500  loss 0.0870 0.0141  (43s)
+  [TI] iter  200/500  loss 0.0664 0.0163  (58s)
+  [TI] iter  250/500  loss 0.0649 0.0172  (72s)
+  [TI] iter  300/500  loss 0.0525 0.0102  (87s)
+  [TI] iter  350/500  loss 0.0500 0.0111  (101s)
+  [TI] iter  400/500  loss 0.0920 0.0319  (115s)
+  [TI] iter  450/500  loss 0.0578 0.0131  (130s)
+  [TI] iter  499/500  loss 0.0671 0.0127  (144s)
+=== done in 4.0 min, peak VRAM 5.33 GiB
+
+=== bird / did (interpolate) -> ~/image-interpolation-diffusion/outputs/bird/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/bird_768x768_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== bird / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/bird/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/bird_768x768_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== bird / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/bird/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/bird_768x768_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [69s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [172s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [317s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [510s]
+=== done in 8.5 min, peak VRAM 5.33 GiB
+
+=== alien / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/alien/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== alien / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/alien/interp_denoise
+[TI] optimising embeddings for 500 iterations (faithful)
+  [TI] iter    0/500  loss 0.1517 0.2513  (0s)
+  [TI] iter   50/500  loss 0.1468 0.1633  (15s)
+  [TI] iter  100/500  loss 0.1962 0.1679  (29s)
+  [TI] iter  150/500  loss 0.0760 0.1031  (43s)
+  [TI] iter  200/500  loss 0.1468 0.1253  (58s)
+  [TI] iter  250/500  loss 0.1707 0.2087  (72s)
+  [TI] iter  300/500  loss 0.1224 0.1725  (86s)
+  [TI] iter  350/500  loss 0.1480 0.1354  (101s)
+  [TI] iter  400/500  loss 0.0726 0.0895  (115s)
+  [TI] iter  450/500  loss 0.1391 0.1145  (129s)
+  [TI] iter  499/500  loss 0.1287 0.1478  (143s)
+=== done in 3.7 min, peak VRAM 5.33 GiB
+
+=== alien / did (interpolate) -> ~/image-interpolation-diffusion/outputs/alien/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/alien_768x640_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.2 min, peak VRAM 5.33 GiB
+
+=== alien / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/alien/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/alien_768x640_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.2 min, peak VRAM 5.33 GiB
+
+=== alien / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/alien/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/alien_768x640_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [58s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [143s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [264s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [424s]
+=== done in 7.1 min, peak VRAM 5.33 GiB
+
+=== gpt / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/gpt/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== gpt / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/gpt/interp_denoise
+[TI] optimising embeddings for 200 iterations (faithful)
+  [TI] iter    0/200  loss 0.0162 0.0579  (0s)
+  [TI] iter   50/200  loss 0.0211 0.0390  (15s)
+  [TI] iter  100/200  loss 0.0208 0.0663  (29s)
+  [TI] iter  150/200  loss 0.0157 0.0245  (43s)
+  [TI] iter  199/200  loss 0.0129 0.0504  (57s)
+=== done in 2.6 min, peak VRAM 5.33 GiB
+
+=== gpt / did (interpolate) -> ~/image-interpolation-diffusion/outputs/gpt/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/gpt_768x768_ti200_s200_g7.5_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== gpt / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/gpt/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/gpt_768x768_ti200_s200_g7.5_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== gpt / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/gpt/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/gpt_768x768_ti200_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [69s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [172s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [317s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [510s]
+=== done in 8.5 min, peak VRAM 5.33 GiB
+
+=== pentagon / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/pentagon/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== pentagon / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/pentagon/interp_denoise
+[TI] optimising embeddings for 400 iterations (faithful)
+  [TI] iter    0/400  loss 0.3716 0.0421  (0s)
+  [TI] iter   50/400  loss 0.2655 0.0348  (15s)
+  [TI] iter  100/400  loss 0.2736 0.0368  (29s)
+  [TI] iter  150/400  loss 0.1708 0.0407  (43s)
+  [TI] iter  200/400  loss 0.2723 0.0329  (58s)
+  [TI] iter  250/400  loss 0.2350 0.0306  (72s)
+  [TI] iter  300/400  loss 0.1925 0.0675  (87s)
+  [TI] iter  350/400  loss 0.2496 0.0283  (101s)
+  [TI] iter  399/400  loss 0.2216 0.0180  (115s)
+=== done in 3.6 min, peak VRAM 5.33 GiB
+
+=== pentagon / did (interpolate) -> ~/image-interpolation-diffusion/outputs/pentagon/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/pentagon_768x768_ti400_s200_g7.5_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== pentagon / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/pentagon/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/pentagon_768x768_ti400_s200_g7.5_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== pentagon / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/pentagon/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/pentagon_768x768_ti400_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 5 cand.  [43s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 4 cand.  [102s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 3 cand.  [176s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 3 cand.  [292s]
+=== done in 4.9 min, peak VRAM 5.33 GiB
+
+=== scream / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/scream/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== scream / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/scream/interp_denoise
+[TI] optimising embeddings for 500 iterations (faithful)
+  [TI] iter    0/500  loss 0.3178 0.1570  (0s)
+  [TI] iter   50/500  loss 0.4282 0.2379  (15s)
+  [TI] iter  100/500  loss 0.3925 0.2402  (29s)
+  [TI] iter  150/500  loss 0.1528 0.1174  (43s)
+  [TI] iter  200/500  loss 0.3441 0.2667  (58s)
+  [TI] iter  250/500  loss 0.4013 0.2524  (72s)
+  [TI] iter  300/500  loss 0.3554 0.1827  (86s)
+  [TI] iter  350/500  loss 0.3776 0.2198  (101s)
+  [TI] iter  400/500  loss 0.2742 0.1217  (115s)
+  [TI] iter  450/500  loss 0.3450 0.2339  (129s)
+  [TI] iter  499/500  loss 0.2960 0.2387  (143s)
+=== done in 3.8 min, peak VRAM 5.33 GiB
+
+=== scream / did (interpolate) -> ~/image-interpolation-diffusion/outputs/scream/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/scream_640x768_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.3 min, peak VRAM 5.33 GiB
+
+=== scream / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/scream/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/scream_640x768_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.3 min, peak VRAM 5.33 GiB
+
+=== scream / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/scream/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/scream_640x768_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [57s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [143s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [263s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [424s]
+=== done in 7.1 min, peak VRAM 5.33 GiB
+cuda
+[pose] 1 / 1 people detected
+
+=== armstrong / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/armstrong/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== armstrong / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/armstrong/interp_denoise
+[TI] optimising embeddings for 500 iterations (faithful)
+  [TI] iter    0/500  loss 0.1643 0.1480  (0s)
+  [TI] iter   50/500  loss 0.2069 0.2147  (15s)
+  [TI] iter  100/500  loss 0.2590 0.2348  (29s)
+  [TI] iter  150/500  loss 0.1763 0.0924  (43s)
+  [TI] iter  200/500  loss 0.1829 0.2233  (58s)
+  [TI] iter  250/500  loss 0.2162 0.1801  (72s)
+  [TI] iter  300/500  loss 0.1511 0.1849  (86s)
+  [TI] iter  350/500  loss 0.2041 0.2392  (101s)
+  [TI] iter  400/500  loss 0.1153 0.1860  (115s)
+  [TI] iter  450/500  loss 0.2150 0.1864  (129s)
+  [TI] iter  499/500  loss 0.2155 0.1892  (143s)
+=== done in 3.8 min, peak VRAM 5.33 GiB
+
+=== armstrong / did (interpolate) -> ~/image-interpolation-diffusion/outputs/armstrong/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/armstrong_768x640_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.2 min, peak VRAM 5.33 GiB
+
+=== armstrong / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/armstrong/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/armstrong_768x640_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.2 min, peak VRAM 5.33 GiB
+
+=== armstrong / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/armstrong/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/armstrong_768x640_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [57s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [143s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [264s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [424s]
+=== done in 7.1 min, peak VRAM 5.33 GiB
+cuda
+[pose] 1 / 1 people detected
+
+=== danny / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/danny/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== danny / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/danny/interp_denoise
+[TI] optimising embeddings for 400 iterations (faithful)
+  [TI] iter    0/400  loss 0.1199 0.1272  (0s)
+  [TI] iter   50/400  loss 0.1394 0.1521  (15s)
+  [TI] iter  100/400  loss 0.1645 0.1671  (29s)
+  [TI] iter  150/400  loss 0.0686 0.0803  (43s)
+  [TI] iter  200/400  loss 0.0990 0.1290  (58s)
+  [TI] iter  250/400  loss 0.1311 0.1537  (72s)
+  [TI] iter  300/400  loss 0.1049 0.1192  (87s)
+  [TI] iter  350/400  loss 0.1376 0.1581  (101s)
+  [TI] iter  399/400  loss 0.1006 0.1007  (115s)
+=== done in 3.6 min, peak VRAM 5.33 GiB
+
+=== danny / did (interpolate) -> ~/image-interpolation-diffusion/outputs/danny/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/danny_768x768_ti400_s200_g7.5_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== danny / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/danny/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/danny_768x768_ti400_s200_g7.5_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== danny / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/danny/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/danny_768x768_ti400_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [69s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [172s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [318s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [510s]
+=== done in 8.6 min, peak VRAM 5.33 GiB
+cuda
+[pose] 1 / 1 people detected
+
+=== phoenix / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/phoenix/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== phoenix / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/phoenix/interp_denoise
+[TI] optimising embeddings for 400 iterations (faithful)
+  [TI] iter    0/400  loss 0.4789 0.2948  (0s)
+  [TI] iter   50/400  loss 0.5522 0.6000  (15s)
+  [TI] iter  100/400  loss 0.6031 0.3914  (29s)
+  [TI] iter  150/400  loss 0.2960 0.1741  (44s)
+  [TI] iter  200/400  loss 0.4440 0.2811  (58s)
+  [TI] iter  250/400  loss 0.3681 0.3195  (72s)
+  [TI] iter  300/400  loss 0.3972 0.3115  (87s)
+  [TI] iter  350/400  loss 0.4292 0.2927  (101s)
+  [TI] iter  399/400  loss 0.3660 0.1925  (115s)
+=== done in 3.6 min, peak VRAM 5.33 GiB
+
+=== phoenix / did (interpolate) -> ~/image-interpolation-diffusion/outputs/phoenix/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/phoenix_768x768_ti400_s200_g10_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== phoenix / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/phoenix/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/phoenix_768x768_ti400_s200_g10_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== phoenix / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/phoenix/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/phoenix_768x768_ti400_s200_g10_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [69s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [172s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [317s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [510s]
+=== done in 8.6 min, peak VRAM 5.33 GiB
+
+=== gandalf / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/gandalf/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== gandalf / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/gandalf/interp_denoise
+[TI] optimising embeddings for 300 iterations (faithful)
+  [TI] iter    0/300  loss 0.1090 0.1188  (0s)
+  [TI] iter   50/300  loss 0.3686 0.1892  (15s)
+  [TI] iter  100/300  loss 0.2211 0.2820  (29s)
+  [TI] iter  150/300  loss 0.0658 0.0780  (43s)
+  [TI] iter  200/300  loss 0.2100 0.1411  (57s)
+  [TI] iter  250/300  loss 0.1832 0.2288  (72s)
+  [TI] iter  299/300  loss 0.1108 0.0740  (86s)
+=== done in 2.4 min, peak VRAM 5.33 GiB
+
+=== gandalf / did (interpolate) -> ~/image-interpolation-diffusion/outputs/gandalf/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/gandalf_768x448_ti300_s200_g7.5_faithful_seed0.pt
+=== done in 0.9 min, peak VRAM 5.33 GiB
+
+=== gandalf / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/gandalf/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/gandalf_768x448_ti300_s200_g7.5_faithful_seed0.pt
+=== done in 0.9 min, peak VRAM 5.33 GiB
+
+=== gandalf / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/gandalf/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/gandalf_768x448_ti300_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 5 cand.  [25s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 4 cand.  [59s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 3 cand.  [101s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 3 cand.  [169s]
+=== done in 2.9 min, peak VRAM 5.33 GiB
+
+=== anakin / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/anakin/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== anakin / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/anakin/interp_denoise
+[TI] optimising embeddings for 100 iterations (faithful)
+  [TI] iter    0/100  loss 0.1015 0.4222  (0s)
+  [TI] iter   50/100  loss 0.1946 0.7925  (15s)
+  [TI] iter   99/100  loss 0.1947 0.5502  (29s)
+=== done in 2.1 min, peak VRAM 5.33 GiB
+
+=== anakin / did (interpolate) -> ~/image-interpolation-diffusion/outputs/anakin/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/anakin_768x768_ti100_s200_g10_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== anakin / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/anakin/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/anakin_768x768_ti100_s200_g10_faithful_seed0.pt
+=== done in 1.5 min, peak VRAM 5.33 GiB
+
+=== anakin / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/anakin/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/anakin_768x768_ti100_s200_g10_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [69s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [172s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [317s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [511s]
+=== done in 8.6 min, peak VRAM 5.33 GiB
+
+=== godzilla / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/godzilla/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== godzilla / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/godzilla/interp_denoise
+[TI] optimising embeddings for 500 iterations (faithful)
+  [TI] iter    0/500  loss 0.1355 0.1059  (0s)
+  [TI] iter   50/500  loss 0.3509 0.1657  (15s)
+  [TI] iter  100/500  loss 0.3272 0.1974  (29s)
+  [TI] iter  150/500  loss 0.0915 0.0783  (43s)
+  [TI] iter  200/500  loss 0.1779 0.1489  (58s)
+  [TI] iter  250/500  loss 0.2812 0.1828  (72s)
+  [TI] iter  300/500  loss 0.1719 0.1440  (86s)
+  [TI] iter  350/500  loss 0.2946 0.1681  (101s)
+  [TI] iter  400/500  loss 0.1135 0.0760  (115s)
+  [TI] iter  450/500  loss 0.2781 0.1871  (129s)
+  [TI] iter  499/500  loss 0.2901 0.1777  (143s)
+=== done in 3.5 min, peak VRAM 5.33 GiB
+
+=== godzilla / did (interpolate) -> ~/image-interpolation-diffusion/outputs/godzilla/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/godzilla_512x768_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.0 min, peak VRAM 5.33 GiB
+
+=== godzilla / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/godzilla/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/godzilla_512x768_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.0 min, peak VRAM 5.33 GiB
+
+=== godzilla / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/godzilla/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/godzilla_512x768_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 3 cand.  [17s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 3 cand.  [45s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 3 cand.  [93s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 3 cand.  [168s]
+=== done in 2.9 min, peak VRAM 5.33 GiB
+
+=== thanos / naive (interpolate_naive) -> ~/image-interpolation-diffusion/outputs/thanos/naive
+=== done in 0.1 min, peak VRAM 5.33 GiB
+
+=== thanos / interp_denoise (interpolate_then_diffuse) -> ~/image-interpolation-diffusion/outputs/thanos/interp_denoise
+[TI] optimising embeddings for 500 iterations (faithful)
+  [TI] iter    0/500  loss 0.1660 0.1814  (0s)
+  [TI] iter   50/500  loss 0.2316 0.3412  (15s)
+  [TI] iter  100/500  loss 0.2527 0.2754  (29s)
+  [TI] iter  150/500  loss 0.0927 0.1240  (43s)
+  [TI] iter  200/500  loss 0.1850 0.2249  (58s)
+  [TI] iter  250/500  loss 0.2682 0.2887  (72s)
+  [TI] iter  300/500  loss 0.1819 0.2159  (86s)
+  [TI] iter  350/500  loss 0.2450 0.2901  (101s)
+  [TI] iter  400/500  loss 0.1036 0.1221  (115s)
+  [TI] iter  450/500  loss 0.2528 0.2459  (129s)
+  [TI] iter  499/500  loss 0.2530 0.2456  (143s)
+=== done in 3.5 min, peak VRAM 5.33 GiB
+
+=== thanos / did (interpolate) -> ~/image-interpolation-diffusion/outputs/thanos/did
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/thanos_832x512_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.1 min, peak VRAM 5.33 GiB
+
+=== thanos / did_noshare (interpolate) -> ~/image-interpolation-diffusion/outputs/thanos/did_noshare
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/thanos_832x512_ti500_s200_g7.5_faithful_seed0.pt
+=== done in 1.1 min, peak VRAM 5.33 GiB
+
+=== thanos / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/thanos/ours
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/thanos_832x512_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [49s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [121s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [223s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [359s]
+=== done in 6.0 min, peak VRAM 5.33 GiB

@@ -1,0 +1,189 @@
+No pretrained weights loaded for model 'ViT-H-14'. Model initialized randomly.
+No module 'xformers'. Proceeding without it.
+ControlLDM: Running in eps-prediction mode
+DiffusionWrapper has 865.91 M params.
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+[load] base: 1240 tensors (2 unused), control: 340 tensors (0 unused)
+[load] model ready in 2s, VRAM 3.13 GiB
+
+=== rock / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/rock/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/rock_768x768_ti500_s200_g7.5_faithful_seed0.pt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+~/image-interpolation-diffusion/.venv/lib/python3.14/site-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).
+  warnings.warn(
+  level 1/6: t=551 (step 110), 1 frame(s) x 8 cand.  [67s]
+  level 2/6: t=501 (step 100), 2 frame(s) x 7 cand.  [175s]
+  level 3/6: t=451 (step 90), 4 frame(s) x 6 cand.  [344s]
+  level 4/6: t=401 (step 80), 8 frame(s) x 5 cand.  [598s]
+  level 5/6: t=351 (step 70), 16 frame(s) x 4 cand.  [957s]
+  level 6/6: t=301 (step 60), 32 frame(s) x 3 cand.  [1424s]
+=== done in 23.8 min, peak VRAM 5.97 GiB
+
+=== noface / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/noface/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/noface_768x512_ti200_s200_g7.5_faithful_seed0.pt
+  level 1/6: t=551 (step 110), 1 frame(s) x 8 cand.  [45s]
+  level 2/6: t=501 (step 100), 2 frame(s) x 7 cand.  [116s]
+  level 3/6: t=451 (step 90), 4 frame(s) x 6 cand.  [227s]
+  level 4/6: t=401 (step 80), 8 frame(s) x 5 cand.  [392s]
+  level 5/6: t=351 (step 70), 16 frame(s) x 4 cand.  [625s]
+  level 6/6: t=301 (step 60), 32 frame(s) x 3 cand.  [927s]
+=== done in 15.5 min, peak VRAM 5.97 GiB
+
+=== scar / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/scar/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/scar_768x576_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=601 (step 120), 1 frame(s) x 8 cand.  [54s]
+  level 2/4: t=516 (step 103), 2 frame(s) x 7 cand.  [136s]
+  level 3/4: t=431 (step 86), 4 frame(s) x 6 cand.  [254s]
+  level 4/4: t=351 (step 70), 8 frame(s) x 5 cand.  [415s]
+=== done in 7.0 min, peak VRAM 5.97 GiB
+
+=== rick_morty / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/rick_morty/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/rick_morty_768x640_ti300_s200_g10_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [80s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [198s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [364s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [583s]
+=== done in 9.8 min, peak VRAM 5.97 GiB
+
+=== wc / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/wc/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/wc_768x768_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/6: t=551 (step 110), 1 frame(s) x 8 cand.  [69s]
+  level 2/6: t=501 (step 100), 2 frame(s) x 7 cand.  [180s]
+  level 3/6: t=451 (step 90), 4 frame(s) x 6 cand.  [350s]
+  level 4/6: t=401 (step 80), 8 frame(s) x 5 cand.  [605s]
+  level 5/6: t=351 (step 70), 16 frame(s) x 4 cand.  [963s]
+  level 6/6: t=301 (step 60), 32 frame(s) x 3 cand.  [1429s]
+=== done in 23.9 min, peak VRAM 5.97 GiB
+
+=== pika / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/pika/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/pika_768x768_ti300_s200_g10_faithful_seed0.pt
+  level 1/6: t=651 (step 130), 1 frame(s) x 8 cand.  [81s]
+  level 2/6: t=581 (step 116), 2 frame(s) x 7 cand.  [208s]
+  level 3/6: t=511 (step 102), 4 frame(s) x 6 cand.  [401s]
+  level 4/6: t=441 (step 88), 8 frame(s) x 5 cand.  [680s]
+  level 5/6: t=371 (step 74), 16 frame(s) x 4 cand.  [1057s]
+  level 6/6: t=301 (step 60), 32 frame(s) x 3 cand.  [1521s]
+=== done in 25.4 min, peak VRAM 5.97 GiB
+
+=== arya / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/arya/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/arya_768x768_ti400_s200_g7.5_faithful_seed0.pt
+  level 1/6: t=551 (step 110), 1 frame(s) x 8 cand.  [96s]
+  level 2/6: t=501 (step 100), 2 frame(s) x 7 cand.  [249s]
+  level 3/6: t=451 (step 90), 4 frame(s) x 6 cand.  [485s]
+  level 4/6: t=401 (step 80), 8 frame(s) x 5 cand.  [835s]
+  level 5/6: t=351 (step 70), 16 frame(s) x 4 cand.  [1328s]
+  level 6/6: t=301 (step 60), 32 frame(s) x 3 cand.  [1968s]
+=== done in 32.9 min, peak VRAM 5.98 GiB
+
+=== bird / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/bird/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/bird_768x768_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/6: t=651 (step 130), 1 frame(s) x 8 cand.  [82s]
+  level 2/6: t=591 (step 118), 2 frame(s) x 7 cand.  [211s]
+  level 3/6: t=531 (step 106), 4 frame(s) x 6 cand.  [412s]
+  level 4/6: t=471 (step 94), 8 frame(s) x 5 cand.  [709s]
+  level 5/6: t=411 (step 82), 16 frame(s) x 4 cand.  [1126s]
+  level 6/6: t=351 (step 70), 32 frame(s) x 3 cand.  [1665s]
+=== done in 27.8 min, peak VRAM 5.98 GiB
+
+=== alien / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/alien/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/alien_768x640_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [57s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [143s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [263s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [422s]
+=== done in 7.1 min, peak VRAM 5.98 GiB
+
+=== gpt / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/gpt/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/gpt_768x768_ti200_s200_g7.5_faithful_seed0.pt
+  level 1/6: t=801 (step 160), 1 frame(s) x 8 cand.  [100s]
+  level 2/6: t=701 (step 140), 2 frame(s) x 7 cand.  [254s]
+  level 3/6: t=601 (step 120), 4 frame(s) x 6 cand.  [480s]
+  level 4/6: t=501 (step 100), 8 frame(s) x 5 cand.  [795s]
+  level 5/6: t=401 (step 80), 16 frame(s) x 4 cand.  [1203s]
+  level 6/6: t=301 (step 60), 32 frame(s) x 3 cand.  [1667s]
+=== done in 27.8 min, peak VRAM 5.98 GiB
+
+=== pentagon / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/pentagon/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/pentagon_768x768_ti400_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=601 (step 120), 1 frame(s) x 5 cand.  [47s]
+  level 2/4: t=516 (step 103), 2 frame(s) x 4 cand.  [113s]
+  level 3/4: t=431 (step 86), 4 frame(s) x 3 cand.  [195s]
+  level 4/4: t=351 (step 70), 8 frame(s) x 3 cand.  [330s]
+=== done in 5.6 min, peak VRAM 5.98 GiB
+
+=== scream / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/scream/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/scream_640x768_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=601 (step 120), 1 frame(s) x 8 cand.  [62s]
+  level 2/4: t=531 (step 106), 2 frame(s) x 7 cand.  [159s]
+  level 3/4: t=466 (step 93), 4 frame(s) x 6 cand.  [306s]
+  level 4/4: t=401 (step 80), 8 frame(s) x 5 cand.  [517s]
+=== done in 8.7 min, peak VRAM 5.98 GiB
+
+=== armstrong / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/armstrong/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/armstrong_768x640_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=501 (step 100), 1 frame(s) x 8 cand.  [72s]
+  level 2/4: t=451 (step 90), 2 frame(s) x 7 cand.  [186s]
+  level 3/4: t=401 (step 80), 4 frame(s) x 6 cand.  [361s]
+  level 4/4: t=351 (step 70), 8 frame(s) x 5 cand.  [616s]
+=== done in 10.3 min, peak VRAM 5.98 GiB
+
+=== danny / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/danny/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/danny_768x768_ti400_s200_g7.5_faithful_seed0.pt
+  level 1/6: t=601 (step 120), 1 frame(s) x 8 cand.  [104s]
+  level 2/6: t=531 (step 106), 2 frame(s) x 7 cand.  [266s]
+  level 3/6: t=461 (step 92), 4 frame(s) x 6 cand.  [507s]
+  level 4/6: t=391 (step 78), 8 frame(s) x 5 cand.  [849s]
+  level 5/6: t=321 (step 64), 16 frame(s) x 4 cand.  [1300s]
+  level 6/6: t=251 (step 50), 32 frame(s) x 3 cand.  [1836s]
+=== done in 30.7 min, peak VRAM 5.98 GiB
+
+=== phoenix / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/phoenix/author
+[TI] optimising embeddings for 400 iterations (faithful)
+  [TI] iter    0/400  loss 0.5988 0.3228  (0s)
+  [TI] iter   50/400  loss 0.5689 0.5054  (15s)
+  [TI] iter  100/400  loss 0.3513 0.2386  (29s)
+  [TI] iter  150/400  loss 0.4029 0.2091  (43s)
+  [TI] iter  200/400  loss 0.4227 0.2590  (58s)
+  [TI] iter  250/400  loss 0.2664 0.1818  (72s)
+  [TI] iter  300/400  loss 0.2422 0.2403  (86s)
+  [TI] iter  350/400  loss 0.2455 0.1741  (100s)
+  [TI] iter  399/400  loss 0.2981 0.1957  (114s)
+  level 1/6: t=549 (step 137), 1 frame(s) x 8 cand.  [118s]
+  level 2/6: t=505 (step 126), 2 frame(s) x 7 cand.  [310s]
+  level 3/6: t=461 (step 115), 4 frame(s) x 6 cand.  [611s]
+  level 4/6: t=417 (step 104), 8 frame(s) x 5 cand.  [1065s]
+  level 5/6: t=373 (step 93), 16 frame(s) x 4 cand.  [1717s]
+  level 6/6: t=329 (step 82), 32 frame(s) x 3 cand.  [2584s]
+=== done in 45.0 min, peak VRAM 5.98 GiB
+
+=== gandalf / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/gandalf/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/gandalf_768x448_ti300_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=501 (step 100), 1 frame(s) x 5 cand.  [23s]
+  level 2/4: t=431 (step 86), 2 frame(s) x 4 cand.  [54s]
+  level 3/4: t=366 (step 73), 4 frame(s) x 3 cand.  [95s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 3 cand.  [162s]
+=== done in 2.8 min, peak VRAM 5.98 GiB
+
+=== anakin / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/anakin/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/anakin_768x768_ti100_s200_g10_faithful_seed0.pt
+  level 1/4: t=551 (step 110), 1 frame(s) x 8 cand.  [69s]
+  level 2/4: t=466 (step 93), 2 frame(s) x 7 cand.  [172s]
+  level 3/4: t=381 (step 76), 4 frame(s) x 6 cand.  [317s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [509s]
+=== done in 8.5 min, peak VRAM 5.98 GiB
+
+=== godzilla / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/godzilla/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/godzilla_512x768_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=601 (step 120), 1 frame(s) x 3 cand.  [18s]
+  level 2/4: t=516 (step 103), 2 frame(s) x 3 cand.  [50s]
+  level 3/4: t=431 (step 86), 4 frame(s) x 3 cand.  [103s]
+  level 4/4: t=351 (step 70), 8 frame(s) x 3 cand.  [190s]
+=== done in 3.2 min, peak VRAM 5.98 GiB
+
+=== thanos / ours (interpolate_qc) -> ~/image-interpolation-diffusion/outputs/thanos/author
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/thanos_832x512_ti500_s200_g7.5_faithful_seed0.pt
+  level 1/4: t=501 (step 100), 1 frame(s) x 8 cand.  [44s]
+  level 2/4: t=431 (step 86), 2 frame(s) x 7 cand.  [111s]
+  level 3/4: t=366 (step 73), 4 frame(s) x 6 cand.  [209s]
+  level 4/4: t=301 (step 60), 8 frame(s) x 5 cand.  [344s]
+=== done in 5.8 min, peak VRAM 5.98 GiB
