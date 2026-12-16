@@ -1,15 +1,16 @@
 """Build results/README.md (all result tables as markdown) from the CSVs in results/.
 
-usage: python scripts/make_results_md.py
+usage: python scripts/make_results_md.py [results_dir]
 inputs: results/table1/{summary,per_pair_ppl}.csv, results/author/{summary,per_pair_ppl}.csv,
-        results/run_times.csv  (written by evaluate.py --csv-dir and run_full.sh on the GPU box)
+        results/run_times.csv  (all written by scripts/export_results.sh)
 """
 import csv
 import os
+import sys
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-R = os.path.join(ROOT, "results")
+R = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "results")
 
 PAPER = {  # Table 1 of the paper (26 pairs): FID, PPL mean, PPL std
     "naive": (436, 56, 8), "interp_denoise": (179, 172, 32), "did": (169, 144, 26),

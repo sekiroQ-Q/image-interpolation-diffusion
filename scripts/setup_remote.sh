@@ -10,9 +10,14 @@ PY=${PYTHON:-python3}
 # shellcheck disable=SC1091
 . .venv/bin/activate
 python -m pip install -q -U pip
-# CUDA torch: override TORCH_INDEX for a different CUDA version (e.g. .../cu121)
+# CUDA torch: pick the wheel index from the driver's CUDA version; override with TORCH_INDEX.
+# (RTX 50-series cards need cu128 or newer.)
+cuda=$(nvidia-smi | sed -n 's/.*CUDA [A-Z ]*Version: *\([0-9]*\)\.\([0-9]*\).*/\1\2/p' | head -1)
+if   [ "${cuda:-0}" -ge 130 ]; then whl=cu130
+elif [ "${cuda:-0}" -ge 128 ]; then whl=cu128
+else whl=cu124; fi
 python -c "import torch, sys; sys.exit(0 if torch.cuda.is_available() else 1)" 2>/dev/null || \
-  python -m pip install -q torch torchvision --index-url "${TORCH_INDEX:-https://download.pytorch.org/whl/cu124}"
+  python -m pip install -q torch torchvision --index-url "${TORCH_INDEX:-https://download.pytorch.org/whl/$whl}"
 python -m pip install -q -r requirements.txt
 
 bash scripts/download_weights.sh

@@ -27,6 +27,8 @@ scripts/
   extract_paper_pairs.py
   run.py               run a method on one or more pairs
   evaluate.py          FID / PPL as defined in the paper
+  benchmark.py         per-op GPU timings and a run_full.sh time estimate
+  setup_remote.sh, run_full.sh, export_results.sh   full runs on a GPU server, then results/
   make_strip.py        film strips, GIFs, side-by-side comparison with the paper
 outputs/<pair>/<method>/000.png ...   frames (000 and last = inputs) + args.yaml
 outputs/_cache/        textual-inversion embeddings and poses (reused across runs)
