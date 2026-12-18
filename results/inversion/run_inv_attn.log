@@ -1,0 +1,141 @@
+No pretrained weights loaded for model 'ViT-H-14'. Model initialized randomly.
+No module 'xformers'. Proceeding without it.
+ControlLDM: Running in eps-prediction mode
+DiffusionWrapper has 865.91 M params.
+Working with z of shape (1, 4, 32, 32) = 4096 dimensions.
+[load] base: 1240 tensors (2 unused), control: 340 tensors (0 unused)
+[load] model ready in 5s, VRAM 3.13 GiB
+
+=== rock / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/rock/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/rock_768x768_ti500_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+[W1218 14:51:13.964014717 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 339738624 bytes (free: 152305664, total: 16600596480).
+  inverted both images to step 30/50 (t=581) [4s]
+  reconstruction of image 1: mean abs error 3.8/255
+  15 frames denoised [50s]
+=== done in 0.9 min, peak VRAM 5.14 GiB
+
+=== noface / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/noface/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/noface_768x512_ti200_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [2s]
+  reconstruction of image 1: mean abs error 6.2/255
+  15 frames denoised [30s]
+=== done in 0.5 min, peak VRAM 5.14 GiB
+
+=== scar / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/scar/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/scar_768x576_ti500_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 6.3/255
+  15 frames denoised [34s]
+=== done in 0.6 min, peak VRAM 5.14 GiB
+
+=== rick_morty / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/rick_morty/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/rick_morty_768x640_ti300_s200_g10_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 2.3/255
+  15 frames denoised [39s]
+=== done in 0.7 min, peak VRAM 5.14 GiB
+
+=== wc / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/wc/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/wc_768x768_ti500_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 10.9/255
+  15 frames denoised [49s]
+=== done in 0.8 min, peak VRAM 5.14 GiB
+
+=== pika / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/pika/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/pika_768x768_ti300_s200_g10_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 3.7/255
+  15 frames denoised [47s]
+=== done in 0.8 min, peak VRAM 5.14 GiB
+
+=== arya / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/arya/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/arya_768x768_ti400_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 3.0/255
+  15 frames denoised [54s]
+=== done in 0.9 min, peak VRAM 5.14 GiB
+
+=== bird / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/bird/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/bird_768x768_ti500_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 3.7/255
+  15 frames denoised [51s]
+=== done in 0.9 min, peak VRAM 5.14 GiB
+
+=== alien / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/alien/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/alien_768x640_ti500_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [5s]
+  reconstruction of image 1: mean abs error 1.8/255
+  15 frames denoised [41s]
+=== done in 0.7 min, peak VRAM 5.14 GiB
+
+=== gpt / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/gpt/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/gpt_768x768_ti200_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 1.5/255
+  15 frames denoised [48s]
+=== done in 0.8 min, peak VRAM 5.14 GiB
+
+=== pentagon / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/pentagon/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/pentagon_768x768_ti400_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 5.3/255
+  15 frames denoised [50s]
+=== done in 0.8 min, peak VRAM 5.14 GiB
+
+=== scream / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/scream/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/scream_640x768_ti500_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 5.6/255
+  15 frames denoised [41s]
+=== done in 0.7 min, peak VRAM 5.14 GiB
+
+=== armstrong / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/armstrong/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/armstrong_768x640_ti500_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 4.7/255
+  15 frames denoised [41s]
+=== done in 0.7 min, peak VRAM 5.14 GiB
+
+=== danny / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/danny/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/danny_768x768_ti400_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 1.7/255
+  15 frames denoised [54s]
+=== done in 0.9 min, peak VRAM 5.14 GiB
+
+=== phoenix / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/phoenix/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/phoenix_768x768_ti400_s200_g10_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 4.1/255
+  15 frames denoised [51s]
+=== done in 0.9 min, peak VRAM 5.14 GiB
+
+=== gandalf / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/gandalf/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/gandalf_768x448_ti300_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [2s]
+  reconstruction of image 1: mean abs error 2.1/255
+  15 frames denoised [24s]
+=== done in 0.4 min, peak VRAM 5.14 GiB
+
+=== anakin / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/anakin/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/anakin_768x768_ti100_s200_g10_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 2.2/255
+  15 frames denoised [50s]
+=== done in 0.8 min, peak VRAM 5.14 GiB
+
+=== godzilla / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/godzilla/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/godzilla_512x768_ti500_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 7.5/255
+  15 frames denoised [32s]
+=== done in 0.5 min, peak VRAM 5.14 GiB
+
+=== thanos / inv_attn (interpolate_inv) -> ~/image-interpolation-diffusion/outputs/thanos/inv_attn
+[TI] loaded cached embeddings ~/image-interpolation-diffusion/outputs/_cache/thanos_832x512_ti500_s200_g7.5_ti_full_grad+ti_cond_loss+ti_native_res_seed0.pt
+  inverted both images to step 30/50 (t=581) [3s]
+  reconstruction of image 1: mean abs error 5.0/255
+  15 frames denoised [34s]
+=== done in 0.6 min, peak VRAM 5.14 GiB

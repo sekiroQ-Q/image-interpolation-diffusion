@@ -3,6 +3,8 @@ alien,author,7.09,fp16
 alien,did_noshare,1.22,fp16
 alien,did,1.23,fp16
 alien,interp_denoise,3.74,fp16
+alien,inv_attn_m08,0.66,fp16
+alien,inv_attn,0.69,fp16
 alien,inv_g3,0.57,fp16
 alien,inv,0.35,fp16
 alien,naive,0.07,fp16
@@ -12,6 +14,8 @@ anakin,author,8.54,fp16
 anakin,did_noshare,1.49,fp16
 anakin,did,1.5,fp16
 anakin,interp_denoise,2.12,fp16
+anakin,inv_attn_m08,0.84,fp16
+anakin,inv_attn,0.83,fp16
 anakin,inv_g3,0.72,fp16
 anakin,inv,0.44,fp16
 anakin,naive,0.11,fp16
@@ -21,6 +25,8 @@ armstrong,author,10.32,fp16
 armstrong,did_noshare,1.24,fp16
 armstrong,did,1.24,fp16
 armstrong,interp_denoise,3.75,fp16
+armstrong,inv_attn_m08,0.68,fp16
+armstrong,inv_attn,0.68,fp16
 armstrong,inv_g3,0.59,fp16
 armstrong,inv,0.37,fp16
 armstrong,naive,0.09,fp16
@@ -30,6 +36,8 @@ arya,author,32.85,fp16
 arya,did_noshare,1.49,fp16
 arya,did,1.5,fp16
 arya,interp_denoise,3.57,fp16
+arya,inv_attn_m08,0.85,fp16
+arya,inv_attn,0.91,fp16
 arya,inv_g3,0.72,fp16
 arya,inv,0.44,fp16
 arya,naive,0.11,fp16
@@ -39,6 +47,8 @@ bird,author,27.8,fp16
 bird,did_noshare,1.46,fp16
 bird,did,1.47,fp16
 bird,interp_denoise,4.02,fp16
+bird,inv_attn_m08,0.8,fp16
+bird,inv_attn,0.86,fp16
 bird,inv_g3,0.68,fp16
 bird,inv,0.45,fp16
 bird,naive,0.07,fp16
@@ -48,6 +58,8 @@ danny,author,30.65,fp16
 danny,did_noshare,1.49,fp16
 danny,did,1.49,fp16
 danny,interp_denoise,3.56,fp16
+danny,inv_attn_m08,0.84,fp16
+danny,inv_attn,0.91,fp16
 danny,inv_g3,0.72,fp16
 danny,inv,0.43,fp16
 danny,naive,0.1,fp16
@@ -57,6 +69,8 @@ gandalf,author,2.76,fp16
 gandalf,did_noshare,0.86,fp16
 gandalf,did,0.86,fp16
 gandalf,interp_denoise,2.37,fp16
+gandalf,inv_attn_m08,0.44,fp16
+gandalf,inv_attn,0.41,fp16
 gandalf,inv_g3,0.4,fp16
 gandalf,inv,0.25,fp16
 gandalf,naive,0.06,fp16
@@ -66,6 +80,8 @@ godzilla,author,3.23,fp16
 godzilla,did_noshare,0.97,fp16
 godzilla,did,0.97,fp16
 godzilla,interp_denoise,3.45,fp16
+godzilla,inv_attn_m08,0.52,fp16
+godzilla,inv_attn,0.54,fp16
 godzilla,inv_g3,0.47,fp16
 godzilla,inv,0.29,fp16
 godzilla,naive,0.08,fp16
@@ -75,6 +91,8 @@ gpt,author,27.84,fp16
 gpt,did_noshare,1.47,fp16
 gpt,did,1.49,fp16
 gpt,interp_denoise,2.59,fp16
+gpt,inv_attn_m08,0.81,fp16
+gpt,inv_attn,0.8,fp16
 gpt,inv_g3,0.7,fp16
 gpt,inv,0.41,fp16
 gpt,naive,0.08,fp16
@@ -84,6 +102,8 @@ noface,author,15.52,fp16
 noface,did_noshare,0.97,fp16
 noface,did,0.98,fp16
 noface,interp_denoise,2.02,fp16
+noface,inv_attn_m08,0.53,fp16
+noface,inv_attn,0.5,fp16
 noface,inv_g3,0.45,fp16
 noface,inv,0.28,fp16
 noface,naive,0.07,fp16
@@ -93,6 +113,8 @@ pentagon,author,5.55,fp16
 pentagon,did_noshare,1.48,fp16
 pentagon,did,1.5,fp16
 pentagon,interp_denoise,3.56,fp16
+pentagon,inv_attn_m08,0.83,fp16
+pentagon,inv_attn,0.83,fp16
 pentagon,inv_g3,0.7,fp16
 pentagon,inv,0.42,fp16
 pentagon,naive,0.1,fp16
@@ -102,6 +124,8 @@ phoenix,author,45.04,fp16
 phoenix,did_noshare,1.5,fp16
 phoenix,did,1.5,fp16
 phoenix,interp_denoise,3.57,fp16
+phoenix,inv_attn_m08,0.86,fp16
+phoenix,inv_attn,0.86,fp16
 phoenix,inv_g3,0.73,fp16
 phoenix,inv,0.45,fp16
 phoenix,naive,0.11,fp16
@@ -111,6 +135,8 @@ pika,author,25.4,fp16
 pika,did_noshare,1.46,fp16
 pika,did,1.47,fp16
 pika,interp_denoise,3.05,fp16
+pika,inv_attn_m08,0.8,fp16
+pika,inv_attn,0.79,fp16
 pika,inv_g3,0.69,fp16
 pika,inv,0.4,fp16
 pika,naive,0.07,fp16
@@ -120,6 +146,8 @@ rick_morty,author,9.78,fp16
 rick_morty,did_noshare,1.23,fp16
 rick_morty,did,1.24,fp16
 rick_morty,interp_denoise,2.79,fp16
+rick_morty,inv_attn_m08,0.67,fp16
+rick_morty,inv_attn,0.65,fp16
 rick_morty,inv_g3,0.58,fp16
 rick_morty,inv,0.36,fp16
 rick_morty,naive,0.08,fp16
@@ -129,6 +157,8 @@ rock,author,23.81,fp16
 rock,did_noshare,1.48,fp16
 rock,did,1.48,fp16
 rock,interp_denoise,4.01,fp16
+rock,inv_attn_m08,0.86,fp16
+rock,inv_attn,0.85,fp16
 rock,inv_g3,0.72,fp16
 rock,inv,0.44,fp16
 rock,naive,0.11,fp16
@@ -138,6 +168,8 @@ scar,author,6.98,fp16
 scar,did_noshare,1.07,fp16
 scar,did,1.08,fp16
 scar,interp_denoise,3.58,fp16
+scar,inv_attn_m08,0.58,fp16
+scar,inv_attn,0.57,fp16
 scar,inv_g3,0.51,fp16
 scar,inv,0.31,fp16
 scar,naive,0.08,fp16
@@ -147,6 +179,8 @@ scream,author,8.67,fp16
 scream,did_noshare,1.25,fp16
 scream,did,1.25,fp16
 scream,interp_denoise,3.76,fp16
+scream,inv_attn_m08,0.7,fp16
+scream,inv_attn,0.7,fp16
 scream,inv_g3,0.6,fp16
 scream,inv,0.38,fp16
 scream,naive,0.09,fp16
@@ -156,6 +190,8 @@ thanos,author,5.8,fp16
 thanos,did_noshare,1.06,fp16
 thanos,did,1.06,fp16
 thanos,interp_denoise,3.55,fp16
+thanos,inv_attn_m08,0.55,fp16
+thanos,inv_attn,0.57,fp16
 thanos,inv_g3,0.52,fp16
 thanos,inv,0.31,fp16
 thanos,naive,0.08,fp16
@@ -165,6 +201,8 @@ wc,author,23.88,fp16
 wc,did_noshare,1.48,fp16
 wc,did,1.49,fp16
 wc,interp_denoise,4.04,fp16
+wc,inv_attn_m08,0.83,fp16
+wc,inv_attn,0.83,fp16
 wc,inv_g3,0.72,fp16
 wc,inv,0.42,fp16
 wc,naive,0.1,fp16

@@ -1,11 +1,14 @@
 pairs (19): alien, anakin, armstrong, arya, bird, danny, gandalf, godzilla, gpt, noface, pentagon, phoenix, pika, rick_morty, rock, scar, scream, thanos, wc
 
-scheme               FID             PPL   frames
-naive                134        81 ± 14     [17]
-ours                 196       176 ± 27     [17]
-ours+fixed           209       171 ± 29     [17]
-inv                  161       120 ± 22     [17]
-inv_g3               169       127 ± 23     [17]
+scheme               FID             PPL  max step   frames
+naive                134        81 ± 14       10%   [17]
+ours                 196       176 ± 27        9%   [17]
+ours+fixed           209       171 ± 29        9%   [17]
+inv                  161       120 ± 22       11%   [17]
+inv_g3               169       127 ± 23       12%   [17]
+inv_attn             136       106 ± 17       12%   [17]
+inv_attn_m08         126       100 ± 15       14%   [17]
+max step = largest distance between adjacent frames as a share of PPL (mean over pairs); evenly paced = 1/(frames-1)
 wrote results/inversion/summary.csv and per_pair_ppl.csv
 
 paper (Table 1, 26 pairs): naive 436 / 56±8, interp-denoise 179 / 172±32, DID 169 / 144±26, DID w/o shared 199 / 133±22, ours 214 / 193±27

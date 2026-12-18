@@ -1,7 +1,7 @@
-method,fid,ppl_mean,ppl_std,frames,n_pairs
-naive,134.0,81.3,13.6,17,19
-interp_denoise,189.9,163.9,27.5,17,19
-did,191.1,128.5,19.1,17,19
-did_noshare,161.7,118.5,20.7,17,19
-ours,196.1,175.6,26.9,17,19
-ours+fixed,209.3,170.9,29.4,17,19
+method,fid,ppl_mean,ppl_std,frames,n_pairs,max_step_share
+naive,134.0,81.3,13.6,17,19,0.099
+interp_denoise,189.9,163.9,27.5,17,19,0.098
+did,191.1,128.5,19.1,17,19,0.105
+did_noshare,161.7,118.5,20.7,17,19,0.110
+ours,196.1,175.6,26.9,17,19,0.090
+ours+fixed,209.3,170.9,29.4,17,19,0.087
