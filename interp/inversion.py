@@ -32,11 +32,13 @@ Textual inversion, pose control and ``ddim_steps``/``guide_scale`` (which only
 set up textual inversion here) are shared with the baseline, so cached
 embeddings from baseline runs are reused.
 """
+import contextlib
 import time
 
 import numpy as np
 import torch
 
+from .attn_interp import AttnInterp
 from .baseline import Interpolator, _autocast, interpolate_linear, save_image, slerp, to_uint8_tensor
 
 
@@ -74,11 +76,15 @@ class InvInterpolator(Interpolator):
         return x
 
     @torch.no_grad()
-    def ddim_denoise(self, x, cond, un_cond, n_steps, guide=1.0):
-        """DDIM (eta=0) from index n_steps-1 down to x_0; the exact inverse of :meth:`ddim_invert`."""
+    def ddim_denoise(self, x, cond, un_cond, n_steps, guide=1.0, step_hook=None):
+        """DDIM (eta=0) from index n_steps-1 down to x_0; the exact inverse of :meth:`ddim_invert`.
+
+        ``step_hook(k)`` is called before the k-th denoising step (k = 0 is the noisiest)."""
         a, a_prev = self._alphas()
         ts = self.sampler.ddim_timesteps
         for i in range(n_steps - 1, -1, -1):
+            if step_hook is not None:
+                step_hook(n_steps - 1 - i)
             t = torch.full((x.shape[0],), int(ts[i]), device='cuda', dtype=torch.long)
             with _autocast():
                 eps = self._eps(x, t, cond, un_cond, guide).float()
@@ -93,7 +99,8 @@ class InvInterpolator(Interpolator):
     def interpolate_inv(self, img1, img2, num_frames=17, controls=None, scale_control=1.5, prompt=None,
                         n_prompt=None, ddim_steps=250, guide_scale=7.5, optimize_cond=0, cond_path=None,
                         cond_lr=1e-4, cond_interp='spherical', inv_depth=0.6, inv_steps=50, inv_guide=1.0,
-                        dec_guide=1.0, batch=4, out_dir='blend', check_recon=True, **_):
+                        dec_guide=1.0, batch=4, attn_mix=0., attn_steps=1.0, out_dir='blend', check_recon=True,
+                        **_):
         self._prepare_out(out_dir, img1, img2, num_frames)
         img1, img2 = to_uint8_tensor(img1), to_uint8_tensor(img2)
         ldm = self.model
@@ -107,7 +114,8 @@ class InvInterpolator(Interpolator):
         self._dump_args(out_dir, method='interpolate_inv', prompt=prompt, n_prompt=n_prompt,
                         num_frames=num_frames, inv_depth=inv_depth, inv_steps=inv_steps, inv_guide=inv_guide,
                         dec_guide=dec_guide, cond_steps=optimize_cond, ti_ddim_steps=ddim_steps,
-                        ti_guide_scale=guide_scale, scale_control=scale_control,
+                        ti_guide_scale=guide_scale, scale_control=scale_control, attn_mix=attn_mix,
+                        attn_steps=attn_steps,
                         use_pose=controls is not None)
 
         def control_for(frac):
@@ -138,19 +146,27 @@ class InvInterpolator(Interpolator):
             self.log(f"  reconstruction of image 1: mean abs error {err:.1f}/255")
 
         fracs = [i / (num_frames - 1) for i in range(1, num_frames - 1)]
-        for b in range(0, len(fracs), batch):
-            fs = fracs[b:b + batch]
-            if controls is not None and len(set(fs)) > 1:  # control scale is per batch, so go one at a time
-                chunks = [[f] for f in fs]
-            else:
-                chunks = [fs]
+        # control scale is one value per forward pass, so with pose go one frame at a time
+        size = 1 if controls is not None else batch
+        chunks = [fracs[b:b + size] for b in range(0, len(fracs), size)]
+        attn = AttnInterp(ldm.model.diffusion_model, mix=attn_mix) if attn_mix > 0 else None
+        n_attn = int(round(attn_steps * K))
+        with attn if attn is not None else contextlib.nullcontext():
             for ch in chunks:
-                x = torch.cat([slerp(inv[0], inv[1], f) for f in ch])
-                ctrls = [control_for(f) for f in ch]
+                # with attention interpolation the endpoints are denoised in the same batch (first two)
+                fs = ([0., 1.] if attn is not None else []) + ch
+                ends = [inv[0], inv[1]] if attn is not None else []
+                x = torch.cat(ends + [slerp(inv[0], inv[1], f) for f in ch])
+                ctrls = [control_for(f) for f in fs]
                 ctrl = None if ctrls[0] is None else torch.cat(ctrls)
-                c = self._cond(torch.cat([cond_for(f) for f in ch]), ctrl)
-                u = self._cond(uncond.expand(len(ch), -1, -1), ctrl)
-                out = self.ddim_denoise(x, c, u, K, dec_guide)
+                c = self._cond(torch.cat([cond_for(f) for f in fs]), ctrl)
+                u = self._cond(uncond.expand(len(fs), -1, -1), ctrl)
+
+                def hook(k, ch=ch):
+                    attn.alphas = ch if k < n_attn else None
+
+                out = self.ddim_denoise(x, c, u, K, dec_guide, step_hook=hook if attn is not None else None)
+                out = out[len(fs) - len(ch):]
                 for j, f in enumerate(ch):
                     save_image(self.decode(out[j:j + 1]), f'{out_dir}/{round(f * (num_frames - 1)):03d}.png')
         self.log(f"  {len(fracs)} frames denoised [{time.time() - t0:.0f}s]")

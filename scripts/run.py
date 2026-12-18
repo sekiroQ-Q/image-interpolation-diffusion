@@ -54,6 +54,7 @@ TABLE1_METHODS = {
 # improvements (not part of Table 1)
 EXTRA_METHODS = {
     "inv": ("interpolate_inv", {}),  # DDIM inversion instead of random noise (interp/inversion.py)
+    "inv_attn": ("interpolate_inv", dict(attn_mix=0.5)),  # + self-attention interpolation (interp/attn_interp.py)
 }
 ALL_METHODS = {**TABLE1_METHODS, **EXTRA_METHODS}
 
