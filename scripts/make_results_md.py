@@ -2,7 +2,8 @@
 
 usage: python scripts/make_results_md.py [results_dir]
 inputs: results/table1/{summary,per_pair_ppl}.csv, results/author/{summary,per_pair_ppl}.csv,
-        results/run_times.csv  (all written by scripts/export_results.sh)
+        results/inversion/{summary,per_pair_ppl}.csv (optional), results/run_times.csv
+        (all written by scripts/export_results.sh)
 """
 import csv
 import os
@@ -21,6 +22,7 @@ NAMES = {
     "did": "Denoise-interpolate-denoise (DID)", "did_noshare": "DID w/o shared noise",
     "ours": "Add noise-interpolate-denoise (ours)", "ours+fixed": "ours + 5 code/paper fixes",
     "author": "ours, author's per-pair settings",
+    "inv": "DDIM inversion (guidance 1)", "inv_g3": "DDIM inversion (guidance 3)",
 }
 
 
@@ -33,6 +35,22 @@ def table(header, rows):
     out = ["| " + " | ".join(header) + " |", "|" + "|".join("---" for _ in header) + "|"]
     out += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
     return "\n".join(out)
+
+
+def inversion_section(d):
+    s = read(os.path.join(d, "summary.csv"))
+    pp = read(os.path.join(d, "per_pair_ppl.csv"))
+    md = ["## Improvement 1: DDIM inversion instead of random noise", "",
+          "Same 19 pairs and Table 1 setup (17 frames, no pose), same textual-inversion embeddings as",
+          "`ours+fixed`. Each image is DDIM-inverted to step 30 of 50, the two inverted latents are slerped",
+          "and denoised deterministically; no candidate search (`interp/inversion.py`).", "",
+          table(["scheme", "FID", "PPL", "frames"],
+                [[NAMES.get(r["method"], r["method"]), f"{float(r['fid']):.0f}",
+                  f"{float(r['ppl_mean']):.0f} ± {float(r['ppl_std']):.0f}", r["frames"]] for r in s]), ""]
+    if all("ours+fixed_ppl" in r and "inv_ppl" in r for r in pp):
+        wins = sum(float(r["inv_ppl"]) < float(r["ours+fixed_ppl"]) for r in pp)
+        md += [f"DDIM inversion (guidance 1) has lower PPL than `ours+fixed` on {wins} of {len(pp)} pairs.", ""]
+    return md
 
 
 def main():
@@ -74,6 +92,10 @@ def main():
                      f"{minutes[p].get('author', float('nan')):.1f}"])
     md += [table(["pair", "frames", "PPL", "minutes"], rows), ""]
 
+    inv_dir = os.path.join(R, "inversion")
+    if os.path.exists(os.path.join(inv_dir, "summary.csv")):
+        md += inversion_section(inv_dir)
+
     md += ["## Compute (RTX 5070 Ti, fp16)", ""]
     tot = defaultdict(float)
     for p in minutes:
@@ -90,6 +112,7 @@ def main():
            "## Files", "",
            "* `table1/summary.csv`, `table1/per_pair_ppl.csv`, `table1/eval.txt`: Table 1 + fixed variant",
            "* `author/summary.csv`, `author/per_pair_ppl.csv`, `author/eval.txt`: author's per-pair settings",
+           "* `inversion/summary.csv`, `inversion/per_pair_ppl.csv`, `inversion/eval.txt`: DDIM inversion",
            "* `run_times.csv`: wall-clock minutes per pair and method",
            "* `*/run*.log`: full run logs (TI losses, per-level timings)", ""]
     with open(os.path.join(R, "README.md"), "w", encoding="utf-8") as f:
