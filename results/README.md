@@ -69,6 +69,22 @@ Bold = largest PPL for that pair.
 | thanos | 17 | 166 | 5.8 |
 | wc | 65 | 603 | 23.9 |
 
+## Improvement 1: DDIM inversion instead of random noise
+
+Same 19 pairs and Table 1 setup (17 frames, no pose), same textual-inversion embeddings as
+`ours+fixed`. Each image is DDIM-inverted to step 30 of 50, the two inverted latents are slerped
+and denoised deterministically; no candidate search (`interp/inversion.py`).
+
+| scheme | FID | PPL | frames |
+|---|---|---|---|
+| Interpolate only | 134 | 81 ± 14 | 17 |
+| Add noise-interpolate-denoise (ours) | 196 | 176 ± 27 | 17 |
+| ours + 5 code/paper fixes | 209 | 171 ± 29 | 17 |
+| DDIM inversion (guidance 1) | 161 | 120 ± 22 | 17 |
+| DDIM inversion (guidance 3) | 169 | 126 ± 23 | 17 |
+
+DDIM inversion (guidance 1) has lower PPL than `ours+fixed` on 19 of 19 pairs.
+
 ## Compute (RTX 5070 Ti, fp16)
 
 | method | total minutes | minutes / pair |
@@ -79,8 +95,10 @@ Bold = largest PPL for that pair.
 | Interpolate-denoise | 63 | 3.3 |
 | Denoise-interpolate-denoise (DID) | 25 | 1.3 |
 | DID w/o shared noise | 25 | 1.3 |
+| DDIM inversion (guidance 3) | 12 | 0.6 |
+| DDIM inversion (guidance 1) | 7 | 0.4 |
 | Interpolate only | 2 | 0.1 |
-| **total** | **774** |  |
+| **total** | **793** |  |
 
 Textual-inversion embeddings are cached and shared between methods with the same settings, so the
 first method run on each pair carries the TI cost.
@@ -91,5 +109,6 @@ Per-op benchmark (`scripts/benchmark.py`, 768x768): DDIM step 74 ms fp16 / 219 m
 
 * `table1/summary.csv`, `table1/per_pair_ppl.csv`, `table1/eval.txt`: Table 1 + fixed variant
 * `author/summary.csv`, `author/per_pair_ppl.csv`, `author/eval.txt`: author's per-pair settings
+* `inversion/summary.csv`, `inversion/per_pair_ppl.csv`, `inversion/eval.txt`: DDIM inversion
 * `run_times.csv`: wall-clock minutes per pair and method
 * `*/run*.log`: full run logs (TI losses, per-level timings)
