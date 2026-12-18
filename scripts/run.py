@@ -14,6 +14,9 @@ examples
   python scripts/run.py configs/rock.yaml --fix all
   python scripts/run.py configs/rock.yaml --fix ddim_offset,clip_normalize
 
+  # DDIM inversion (improvement 1) on the Table 1 setup, TI as in ours+fixed
+  python scripts/run.py configs/rock.yaml --method inv --table1-setup --fix all --tag inv
+
   # override any interpolate_qc keyword
   python scripts/run.py configs/rock.yaml --set num_frames=17 n_choices=4
 """
@@ -33,7 +36,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 import interp  # noqa: E402,F401  (sets sys.path for the vendored code)
-from interp.baseline import Fixes, Interpolator  # noqa: E402
+from interp.baseline import Fixes  # noqa: E402
+from interp.inversion import InvInterpolator as Interpolator  # noqa: E402
 from interp.model import load_model  # noqa: E402
 
 # Table 1 settings, from the commented-out ablation calls in sample_scripts/rock.py
@@ -47,6 +51,11 @@ TABLE1_METHODS = {
     "did_noshare": ("interpolate", dict(share_noise=False)),
     "ours": ("interpolate_qc", {}),
 }
+# improvements (not part of Table 1)
+EXTRA_METHODS = {
+    "inv": ("interpolate_inv", {}),  # DDIM inversion instead of random noise (interp/inversion.py)
+}
+ALL_METHODS = {**TABLE1_METHODS, **EXTRA_METHODS}
 
 
 def parse_value(v):
@@ -86,7 +95,9 @@ def get_poses(cfg, img1, img2, cache_dir):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("configs", nargs="+")
-    ap.add_argument("--method", default="ours", choices=list(TABLE1_METHODS) + ["table1"])
+    ap.add_argument("--method", default="ours", choices=list(ALL_METHODS) + ["table1"])
+    ap.add_argument("--table1-setup", action="store_true",
+                    help="use the Table 1 settings (17 frames, 200 steps, no pose) for any --method")
     ap.add_argument("--pairs-dir", default=os.path.join(ROOT, "data", "pairs"))
     ap.add_argument("--out", default=os.path.join(ROOT, "outputs"))
     ap.add_argument("--tag", default=None, help="output sub-folder name (default: method[+fixes])")
@@ -132,9 +143,9 @@ def main():
 
         methods = list(TABLE1_METHODS) if args.method == "table1" else [args.method]
         for m in methods:
-            fn_name, extra = TABLE1_METHODS[m]
+            fn_name, extra = ALL_METHODS[m]
             mkw = dict(kw, **extra)
-            if args.method == "table1":
+            if args.method == "table1" or args.table1_setup:
                 mkw.update(TABLE1)
                 mkw.pop("controls", None)  # Table 1 compares latent schemes only
             if args.quick:
