@@ -47,9 +47,13 @@ def inversion_section(d):
           "`ours+fixed`. Each image is DDIM-inverted to step 30 of 50, the two inverted latents are slerped",
           "and denoised deterministically; no candidate search (`interp/inversion.py`). The attention rows",
           "also let each frame attend to both endpoints' self-attention tokens (`interp/attn_interp.py`).", "",
-          table(["scheme", "FID", "PPL", "frames"],
+          table(["scheme", "FID", "PPL", "largest step", "frames"],
                 [[NAMES.get(r["method"], r["method"]), f"{float(r['fid']):.0f}",
-                  f"{float(r['ppl_mean']):.0f} ± {float(r['ppl_std']):.0f}", r["frames"]] for r in s]), ""]
+                  f"{float(r['ppl_mean']):.0f} ± {float(r['ppl_std']):.0f}",
+                  f"{float(r['max_step_share']):.0%}" if r.get("max_step_share") else "-", r["frames"]]
+                 for r in s]), "",
+          "Largest step = the biggest distance between adjacent frames as a share of PPL (mean over pairs);",
+          "an evenly paced 17-frame sequence gives 6%.", ""]
     if all("ours+fixed_ppl" in r and "inv_ppl" in r for r in pp):
         wins = sum(float(r["inv_ppl"]) < float(r["ours+fixed_ppl"]) for r in pp)
         md += [f"DDIM inversion (guidance 1) has lower PPL than `ours+fixed` on {wins} of {len(pp)} pairs.", ""]
